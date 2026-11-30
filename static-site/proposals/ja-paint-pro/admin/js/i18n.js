@@ -56,7 +56,7 @@ window.JA_ES = {
   "Google Business Profile: post a new job photo this week":"Perfil de Google: publica una foto de un trabajo nuevo esta semana",
   "Drafted blog post: Polyaspartic vs epoxy (Sanford)":"Borrador de blog: Poliaspártico vs epoxy (Sanford)",
   "Job stories tied to real towns are the strongest pages for local search.":"Las historias de trabajos en ciudades reales son las páginas más fuertes para búsquedas locales.",
-  "New post":"Publicación nueva","Approve and publish":"Aprobar y publicar","Unpublish":"Despublicar","SEO agent draft":"Borrador del agente SEO",
+  "New post":"Publicación nueva","Approve and publish":"Aprobar y publicar","Unpublish":"Despublicar","SEO agent draft":"Borrador del agente SEO","Draft from a recent job":"Borrador de un trabajo reciente","Written by Finesse Media":"Escrito por Finesse Media",
   "Agent draft, approved":"Borrador del agente, aprobado","Title (English)":"Título (inglés)","Title (Spanish)":"Título (español)",
   "Example: Exterior repaint in Lake Mary":"Ejemplo: Repintado exterior en Lake Mary",
   "Polyaspartic vs epoxy: what a Sanford garage taught us":"Poliaspártico vs epoxy: lo que aprendimos en un garaje de Sanford",

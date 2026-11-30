@@ -43,7 +43,7 @@
       { id: "c1", name: "Maria Rivera", phone: "(407) 555-0142", email: "maria.r@example.com", city: "Deltona", lang: "es", source: "Website", isDemo: true },
       { id: "c2", name: "Kevin Brooks", phone: "(321) 555-0188", email: "kbrooks@example.com", city: "Sanford", lang: "en", source: "Website", isDemo: true },
       { id: "c3", name: "Luis Ortega", phone: "(407) 555-0119", email: "lortega@example.com", city: "Kissimmee", lang: "es", source: "Referral", isDemo: true },
-      { id: "c4", name: "Sunrise Plaza HOA", phone: "(407) 555-0170", email: "board@example.com", city: "Orlando", lang: "en", source: "Lead Finder", isDemo: true },
+      { id: "c4", name: "Sunrise Plaza HOA", phone: "(407) 555-0170", email: "board@example.com", city: "Orlando", lang: "en", source: "Referral", isDemo: true },
       { id: "c5", name: "Dana Whitfield", phone: "(386) 555-0133", email: "dana.w@example.com", city: "DeLand", lang: "en", source: "Instagram", isDemo: true }
     ],
 
@@ -83,8 +83,8 @@
     ],
 
     blogPosts: [
-      { id: "p1", titleEn: "Why Florida stucco peels (and how we stop it)", titleEs: "Por qué se pela el estuco en Florida (y cómo lo evitamos)", city: "Deltona", status: "published", date: day(-9), source: "Agent draft, approved", isDemo: true },
-      { id: "p2", titleEn: "Polyaspartic vs epoxy: what a Sanford garage taught us", titleEs: "Poliaspártico vs epoxy: lo que aprendimos en un garaje de Sanford", city: "Sanford", status: "draft", date: day(0), source: "SEO agent draft", isDemo: true }
+      { id: "p1", titleEn: "Why Florida stucco peels (and how we stop it)", titleEs: "Por qué se pela el estuco en Florida (y cómo lo evitamos)", city: "Deltona", status: "published", date: day(-9), source: "Written by Finesse Media", isDemo: true },
+      { id: "p2", titleEn: "Polyaspartic vs epoxy: what a Sanford garage taught us", titleEs: "Poliaspártico vs epoxy: lo que aprendimos en un garaje de Sanford", city: "Sanford", status: "draft", date: day(0), source: "Draft from a recent job", isDemo: true }
     ],
 
     /* the 10 photos already on the website; uploads are added from this browser */
