@@ -28,9 +28,10 @@
   /* ---------- gallery ---------- */
   var BUILT = (window.JA_GALLERY || []).slice(), urls = [];
   function gallery() {
-    if (!M || !window.JA_setGallery) return;
+    if (!M || !window.JA_setGallery || window.JA_IG_MODE) return;   /* Instagram feed owns the gallery when switched on */
     var meta = M.meta();
     M.all().then(function (ups) {
+      if (window.JA_IG_MODE) return;
       urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = [];
       var list = ups.filter(function (u) { return u.published && !u.deleted && u.blob; })
         .sort(function (a, b) { return b.created - a.created; })
