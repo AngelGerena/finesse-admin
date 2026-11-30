@@ -110,7 +110,11 @@
     { id: "site", label: "Site Editor", icon: "layout" },
     { id: "settings", label: "Settings", icon: "gear" }
   ];
-  var TABS = ["dashboard", "inbox", "jobs", "leads"];
+  /* AI agents (Lead Finder, Marketing Coach, SEO Agent) and the dashboard numbers are switched off
+     until the back office is paid for. Flip these to true to bring them back; nothing else changes. */
+  var SHOW_AI = false, SHOW_STATS = false;
+  if (!SHOW_AI) NAV = NAV.filter(function (x) { return !x.ai; });
+  var TABS = SHOW_AI ? ["dashboard", "inbox", "jobs", "leads"] : ["dashboard", "inbox", "jobs", "quotes"];
 
   function newCount() {
     return S.bookingRequests.filter(function (b) { return b.status === "new"; }).length +
@@ -149,24 +153,24 @@
     var todo = S.setupChecklist.filter(function (s) { return !s.done; });
     var hr = new Date().getHours();
     return head((hr < 12 ? L("Good morning, ", "Buenos días, ") : hr < 18 ? L("Good afternoon, ", "Buenas tardes, ") : L("Good evening, ", "Buenas noches, ")) + userName(), "Here's what's happening with JA Paint Pro.") +
-            '<div class="kpis">' +
+      (SHOW_STATS ? '<div class="kpis">' +
       kpi("New requests", newCount(), "inbox", "Waiting for you") +
       kpi("Estimates this week", upcoming.length, "cal", "Booked online") +
       kpi("Open pipeline", money(pipeline), "roller", "Quoted and scheduled") +
       kpi("Won this month", money(won), "check", "Scheduled, in progress or done") +
-      "</div>" +
+      "</div>" : "") +
       (todo.length ? '<section class="card setup"><div class="card-h"><h3>Finish setting up</h3><span class="muted">' + (S.setupChecklist.length - todo.length) + L(" of ", " de ") + S.setupChecklist.length + L(" done", " listos") + '</span></div><div class="prog"><span style="width:' + Math.round((S.setupChecklist.length - todo.length) / S.setupChecklist.length * 100) + '%"></span></div><ul class="checks">' +
         S.setupChecklist.map(function (s) { return '<li><label class="chk"><input type="checkbox" data-act="setup" data-id="' + s.id + '"' + (s.done ? " checked" : "") + "><span>" + esc(s.label) + "</span></label></li>"; }).join("") + "</ul></section>" : "") +
-      '<div class="grid2"><section class="card"><div class="card-h"><h3>Upcoming estimates</h3><button class="link" data-go="inbox">View all</button></div><ul class="rows">' +
+      (SHOW_AI ? '<div class="grid2">' : "") + '<section class="card"><div class="card-h"><h3>Upcoming estimates</h3><button class="link" data-go="inbox">View all</button></div><ul class="rows">' +
       upcoming.slice(0, 4).map(function (b) {
         var c = contact(b.contactId);
         return '<li class="row"><div class="when"><b>' + new Date(b.when).toLocaleDateString("en-US", { day: "numeric" }) + "</b><small>" + new Date(b.when).toLocaleDateString(lang === "es" ? "es-US" : "en-US", { month: "short" }).replace(".", "") + '</small></div><div class="grow"><b>' + esc(c.name) + "</b><small>" + esc(svcName(b.service)) + " &middot; " + ftime(b.when) + "</small></div>" + badge(b.status) + "</li>";
-      }).join("") + "</ul></section>" +
+      }).join("") + "</ul></section>" + (SHOW_AI ?
       '<section class="card"><div class="card-h"><h3>Your AI team</h3><span class="muted">Working in the background</span></div><ul class="rows">' +
       agentRow("seo", "SEO Agent", S.agents.seo.stats.pagesIndexed + L(" of ", " de ") + S.agents.seo.stats.pagesTotal + L(" pages on Google", " páginas en Google")) +
       agentRow("marketing", "Marketing Coach", L("Next email " + S.agents.marketing.sendDay + " at ", "Próximo correo el " + tr(S.agents.marketing.sendDay) + " a las ") + S.agents.marketing.sendTime) +
       agentRow("leads", "Lead Finder", S.agents.leads.found7 + L(" new leads this week", " clientes potenciales nuevos esta semana")) +
-      "</ul></section></div>";
+      "</ul></section></div>" : "");
   }
   function kpi(label, val, icon, sub) { return '<div class="kpi">' + ic(icon) + "<small>" + label + "</small><b>" + val + "</b><span>" + sub + "</span></div>"; }
   function agentRow(key, name, line) {
@@ -599,6 +603,7 @@
   }
 
   var VIEWS = { dashboard: vDashboard, inbox: vInbox, jobs: vJobs, quotes: vQuotes, customers: vCustomers, leads: vLeads, marketing: vMarketing, seo: vSeo, blog: vBlog, gallery: vGallery, site: vSite, settings: vSettings };
+  if (!SHOW_AI) { delete VIEWS.leads; delete VIEWS.marketing; delete VIEWS.seo; }
   function render() {
     $("#view").innerHTML = VIEWS[view]();
     var label = NAV.filter(function (x) { return x.id === view; })[0].label;

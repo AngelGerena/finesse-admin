@@ -20,8 +20,8 @@
   var TRAILS = {
     dashboard: [
       { sel: null, t: ["Welcome to your admin, {name}", "Te damos la bienvenida, {name}"],
-        d: ["This is where you run JA Paint Pro: requests, quotes, jobs and your AI helpers. Here's a quick tour. You can turn these tips off anytime.",
-            "Aquí manejas JA Paint Pro: solicitudes, cotizaciones, trabajos y tus ayudantes de IA. Te damos un recorrido rápido. Puedes apagar estos consejos cuando quieras."] },
+        d: ["This is where you run JA Paint Pro: requests, quotes, jobs and your website. Here's a quick tour. You can turn these tips off anytime.",
+            "Aquí manejas JA Paint Pro: solicitudes, cotizaciones, trabajos y tu sitio web. Te damos un recorrido rápido. Puedes apagar estos consejos cuando quieras."] },
       { sel: ".lang", t: ["English or Spanish", "Inglés o español"],
         d: ["Tap EN or ES to switch the whole admin. Your choice is saved for next time.", "Toca EN o ES para cambiar todo el panel. Tu elección se queda guardada."] },
       { sel: "#tabBar, #sideNav", t: ["Your pages", "Tus páginas"],
@@ -99,7 +99,7 @@
     ],
     blog: [
       { sel: '#view [data-act="publishPost"], #view [data-act="unpublishPost"]', t: ["You approve before it goes live", "Tú apruebas antes de publicar"],
-        d: ["Your SEO agent writes drafts about your real jobs. Nothing is published until you tap Approve and publish.", "Tu agente SEO escribe borradores sobre tus trabajos reales. Nada se publica hasta que toques Aprobar y publicar."] },
+        d: ["Drafts stay private. Nothing is published until you tap Approve and publish.", "Los borradores son privados. Nada se publica hasta que toques Aprobar y publicar."] },
       { sel: '#view [data-act="newPost"]', t: ["Write your own", "Escribe el tuyo"],
         d: ["Add a post about any job you're proud of. Mentioning the town helps people nearby find you.", "Agrega una publicación sobre un trabajo del que estés orgulloso. Mencionar la ciudad ayuda a que la gente cerca te encuentre."] }
     ],
