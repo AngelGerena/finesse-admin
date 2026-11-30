@@ -462,8 +462,8 @@ window.JA_FIELDS = [
 "Descripción"
 ],
 "ml": true,
-"en": "We grind, repair and coat your garage, patio or shop floor with a tough base coat, decorative color flakes and a polyaspartic topcoat. It resists stains, oil, hot tires and Florida sun, and it cleans up with a mop.",
-"es": "Pulimos, reparamos y cubrimos el piso de tu garaje, patio o taller con una base resistente, hojuelas decorativas de color y una capa final de poliaspártico. Resiste manchas, aceite, gomas calientes y el sol de Florida, y se limpia con un mapo."
+"en": "We grind, repair cracks and coat your garage, patio or shop floor with a tough base coat, decorative color flakes and a polyaspartic topcoat. It resists stains, oil, hot tires and Florida sun, and it cleans up with a mop.",
+"es": "Pulimos, reparamos grietas y cubrimos el piso de tu garaje, patio o taller con una base resistente, hojuelas decorativas de color y una capa final de poliaspártico. Resiste manchas, aceite, gomas calientes y el sol de Florida, y se limpia con un mapo."
 },
 {
 "k": "ep_b1",
@@ -477,8 +477,8 @@ window.JA_FIELDS = [
 "Punto 1"
 ],
 "ml": false,
-"en": "Full flake or partial flake finish",
-"es": "Acabado con hojuelas completo o parcial"
+"en": "Full flake finish",
+"es": "Acabado con hojuelas completo"
 },
 {
 "k": "ep_b2",
@@ -492,8 +492,8 @@ window.JA_FIELDS = [
 "Punto 2"
 ],
 "ml": false,
-"en": "Dozens of flake color blends",
-"es": "Docenas de combinaciones de colores"
+"en": "15 flake color blends",
+"es": "15 combinaciones de colores de hojuelas"
 },
 {
 "k": "ep_b3",
