@@ -527,4 +527,4 @@ h1,h2,h3,h4,p,li,small,b,strong,span,a,button,label,td,th,dd,dt{overflow-wrap:br
 .btn{white-space:normal;max-width:100%;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
 .head-actions,.se-bar,.gal-row,.row{min-width:0;flex-wrap:wrap}
 .topbar{min-width:0}.topbar>*{min-width:0}
-.tabbar a,.tabbar button{min-width:0}.tabbar span{overflow-wrap:anywhere;font-size:clamp(10px,2.9vw,12px)}
+.tabbar a,.tabbar button{min-width:0}.tabbar span{white-space:nowrap;letter-spacing:-.01em;font-size:clamp(9px,2.9vw,12px);max-width:100%;overflow:hidden;text-overflow:clip}

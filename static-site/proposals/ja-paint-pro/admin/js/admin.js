@@ -132,7 +132,7 @@
     }).join("");
     $("#tabBar").innerHTML = TABS.map(function (id) {
       var x = NAV.filter(function (y) { return y.id === id; })[0];
-      return '<button class="tab' + (id === view ? " on" : "") + '" data-go="' + id + '">' + ic(x.icon) + "<span>" + (id === "leads" ? "Leads" : x.label) + "</span>" +
+      return '<button class="tab' + (id === view ? " on" : "") + '" data-go="' + id + '">' + ic(x.icon) + "<span>" + (id === "leads" ? "Leads" : id === "quotes" ? L("Quotes", "Cotizar") : x.label) + "</span>" +
         (id === "inbox" && n ? '<i class="tab-dot"></i>' : "") + "</button>";
     }).join("") + '<button class="tab' + (TABS.indexOf(view) < 0 ? " on" : "") + '" data-act="more" aria-label="More pages">' + ic("menu") + "<span>More</span></button>";
     $("#moreList").innerHTML = NAV.filter(function (x) { return TABS.indexOf(x.id) < 0; }).map(function (x) {
@@ -695,13 +695,15 @@
     newQuote: function (el) { quoteForm(el.dataset.contact, el.dataset.service, el.dataset.req); },
     saveQuote: function (el) {
       var f = $("#qForm"); if (!f.desc.value.trim()) { f.desc.focus(); return; }
-      var q = { id: "Q-" + quoteSeq++, contactId: f.contact.value, status: el.dataset.send === "1" ? "sent" : "draft", issued: new Date().toISOString(), items: [{ desc: f.desc.value.trim(), qty: Number(f.qty.value) || 1, price: Number(f.price.value) || 0, unit: f.unit.value || undefined }] };
+      var q = { id: "Q-" + quoteSeq++, contactId: f.contact.value, status: "draft", issued: new Date().toISOString(), items: [{ desc: f.desc.value.trim(), qty: Number(f.qty.value) || 1, price: Number(f.price.value) || 0, unit: f.unit.value || undefined }] };
       S.quotes.unshift(q);
       if (f.req.value) setStatus(S.quoteRequests, f.req.value, "quoted", true);
       closeModal(); view = "quotes"; renderNav(); render();
-      toast(q.status === "sent" ? q.id + L(" sent to ", " enviada a ") + contact(q.contactId).name : q.id + L(" saved as a draft", " guardada como borrador"));
+      /* "Save and send" opens the send screen right away (WhatsApp, email or PDF). It counts as sent once he taps one. */
+      if (el.dataset.send === "1") { ACT.viewQuote({ dataset: { id: q.id } }); toast(L("Saved. Pick how to send it.", "Guardada. Elige cómo enviarla.")); }
+      else toast(q.id + L(" saved as a draft", " guardada como borrador"));
     },
-    sendQuote: function (el) { S.quotes.forEach(function (q) { if (q.id === el.dataset.id) q.status = "sent"; }); render(); toast(el.dataset.id + L(" sent by text and email", " enviada por texto y correo")); },
+    sendQuote: function (el) { ACT.viewQuote(el); },
     acceptQuote: function (el) {
       S.quotes.forEach(function (q) {
         if (q.id === el.dataset.id) { q.status = "accepted"; S.jobs.push({ id: "j" + Date.now(), title: contact(q.contactId).name.split(" ").pop() + " job", contactId: q.contactId, stage: "scheduled", value: total(q), start: null }); }
@@ -722,7 +724,7 @@
     },
     quotePdf: function () {},
     removeLogo: function () { S.businessSettings.logoUrl = ""; try { localStorage.removeItem("ja-demo-logo"); } catch (e) {} S.setupChecklist.forEach(function (x) { if (x.id === "s1") x.done = false; }); render(); toast(L("Logo removed", "Logo quitado")); },
-    quoteShared: function (el) { S.quotes.forEach(function (q) { if (q.id === el.dataset.id && q.status === "draft") q.status = "sent"; }); },
+    quoteShared: function (el) { S.quotes.forEach(function (q) { if (q.id === el.dataset.id && q.status === "draft") q.status = "sent"; }); render(); },
     newJob: function () {
       var opts = S.contacts.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + "</option>"; }).join("");
       modal("New job", '<form id="jForm" class="form"><label class="field"><span>Job name</span><input name="title" placeholder="Example: Smith exterior repaint" required></label><label class="field"><span>Customer</span><select name="contact">' + opts + '</select></label><label class="field"><span>Value ($)</span><input name="value" type="number" min="0" value="2500" inputmode="numeric"></label></form>',
