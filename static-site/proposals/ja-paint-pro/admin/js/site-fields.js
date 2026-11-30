@@ -432,8 +432,8 @@ window.JA_FIELDS = [
 "Servicio 4: descripción"
 ],
 "ml": true,
-"en": "Driveways, siding, decks and roofs prepped and restored to like-new.",
-"es": "Entradas, paredes exteriores, terrazas y techos limpios y como nuevos."
+"en": "Driveways, siding, patios and decks cleaned and restored to like-new.",
+"es": "Entradas, paredes exteriores, patios y terrazas limpias y como nuevas."
 },
 {
 "k": "ep_t",
@@ -526,94 +526,64 @@ window.JA_FIELDS = [
 "es": "La mayoría de los garajes se terminan en 1 día"
 },
 {
-"k": "pkg1_l",
+"k": "ep_pl",
 "s": "epoxy",
 "sl": [
 "Epoxy floors and prices",
 "Pisos de epoxy y precios"
 ],
 "l": [
-"Package 1 name",
-"Paquete 1: nombre"
+"Price label",
+"Precio: título"
 ],
 "ml": false,
-"en": "1-car garage",
-"es": "Garaje de 1 carro"
+"en": "Epoxy & polyaspartic floors",
+"es": "Pisos epóxicos y poliaspárticos"
 },
 {
-"k": "pkg1_p",
+"k": "ep_price",
 "s": "epoxy",
 "sl": [
 "Epoxy floors and prices",
 "Pisos de epoxy y precios"
 ],
 "l": [
-"Package 1 price",
-"Paquete 1: precio"
+"Price range",
+"Rango de precio"
 ],
 "ml": false,
-"en": "$1,250",
-"es": "$1,250"
+"en": "$5.50 – $6.00",
+"es": "$5.50 – $6.00"
 },
 {
-"k": "pkg2_l",
+"k": "ep_unit",
 "s": "epoxy",
 "sl": [
 "Epoxy floors and prices",
 "Pisos de epoxy y precios"
 ],
 "l": [
-"Package 2 name",
-"Paquete 2: nombre"
+"Price unit",
+"Unidad del precio"
 ],
 "ml": false,
-"en": "2-car garage",
-"es": "Garaje de 2 carros"
+"en": "per square foot",
+"es": "por pie cuadrado"
 },
 {
-"k": "pkg2_p",
+"k": "ep_pn",
 "s": "epoxy",
 "sl": [
 "Epoxy floors and prices",
 "Pisos de epoxy y precios"
 ],
 "l": [
-"Package 2 price",
-"Paquete 2: precio"
+"Price note",
+"Nota del precio"
 ],
 "ml": false,
-"en": "$2,250",
-"es": "$2,250"
-},
-{
-"k": "pkg3_l",
-"s": "epoxy",
-"sl": [
-"Epoxy floors and prices",
-"Pisos de epoxy y precios"
-],
-"l": [
-"Package 3 name",
-"Paquete 3: nombre"
-],
-"ml": false,
-"en": "3-car garage",
-"es": "Garaje de 3 carros"
-},
-{
-"k": "pkg3_p",
-"s": "epoxy",
-"sl": [
-"Epoxy floors and prices",
-"Pisos de epoxy y precios"
-],
-"l": [
-"Package 3 price",
-"Paquete 3: precio"
-],
-"ml": false,
-"en": "$3,250",
-"es": "$3,250"
+"en": "Price depends on location",
+"es": "El precio depende de la ubicación"
 },
 {
 "k": "wk_k",

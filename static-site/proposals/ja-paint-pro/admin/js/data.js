@@ -35,9 +35,8 @@
       { id: "svc2", nameEn: "Exterior Painting", nameEs: "Pintura Exterior", priceNote: "Free estimate", active: true },
       { id: "svc3", nameEn: "Commercial Painting", nameEs: "Pintura Comercial", priceNote: "Free estimate", active: true },
       { id: "svc4", nameEn: "Pressure Washing", nameEs: "Lavado a Presión", priceNote: "Free estimate", active: true },
-      { id: "svc5", nameEn: "Epoxy Floor - 1 car garage", nameEs: "Piso de Epoxy - 1 carro", price: 1250, active: true },
-      { id: "svc6", nameEn: "Epoxy Floor - 2 car garage", nameEs: "Piso de Epoxy - 2 carros", price: 2250, active: true },
-      { id: "svc7", nameEn: "Epoxy Floor - 3 car garage", nameEs: "Piso de Epoxy - 3 carros", price: 3250, active: true }
+      /* epoxy is priced by the square foot: $5.50 - $6.00 depending on location */
+      { id: "svc5", nameEn: "Epoxy Floor (per sq ft)", nameEs: "Piso epóxico (por pie²)", price: 5.5, priceMax: 6, unit: "sqft", active: true }
     ],
 
     contacts: [
@@ -50,26 +49,26 @@
 
     bookingRequests: [
       { id: "b1", contactId: "c1", service: "Exterior Painting", when: day(1, 9, 30), address: "Deltona, FL", status: "new", notes: "Two-story stucco, wants gray with white trim.", isDemo: true },
-      { id: "b2", contactId: "c2", service: "Epoxy Floor - 2 car garage", when: day(2, 11, 0), address: "Sanford, FL", status: "confirmed", notes: "Oil stains near the door.", isDemo: true },
+      { id: "b2", contactId: "c2", service: "Epoxy Floor (per sq ft)", when: day(2, 11, 0), address: "Sanford, FL", status: "confirmed", notes: "Oil stains near the door.", isDemo: true },
       { id: "b3", contactId: "c5", service: "Interior Painting", when: day(3, 13, 0), address: "DeLand, FL", status: "new", notes: "3 bedrooms and a hallway.", isDemo: true },
       { id: "b4", contactId: "c3", service: "Pressure Washing", when: day(-2, 8, 0), address: "Kissimmee, FL", status: "done", notes: "Driveway and pool deck.", isDemo: true }
     ],
 
     quoteRequests: [
       { id: "q1", contactId: "c4", service: "Commercial Painting", when: day(-1, 16, 20), timeline: "Within a month", description: "Repaint 4 buildings, exterior only. Board meets on the 20th.", photos: 6, status: "new", isDemo: true },
-      { id: "q2", contactId: "c3", service: "Epoxy Floor - 3 car garage", when: day(-3, 10, 5), timeline: "Within 2 weeks", description: "Shop floor, wants blue and gray flake.", photos: 3, status: "quoted", isDemo: true }
+      { id: "q2", contactId: "c3", service: "Epoxy Floor (per sq ft)", when: day(-3, 10, 5), timeline: "Within 2 weeks", description: "Shop floor, wants blue and gray flake.", photos: 3, status: "quoted", isDemo: true }
     ],
 
     quotes: [
-      { id: "Q-260014", contactId: "c3", status: "sent", issued: day(-2), items: [{ desc: "Epoxy Floor - 3 car garage (polyaspartic topcoat)", qty: 1, price: 3250 }], isDemo: true },
-      { id: "Q-260013", contactId: "c2", status: "accepted", issued: day(-6), items: [{ desc: "Epoxy Floor - 2 car garage", qty: 1, price: 2250 }, { desc: "Crack repair", qty: 1, price: 150 }], isDemo: true },
+      { id: "Q-260014", contactId: "c3", status: "sent", issued: day(-2), items: [{ desc: "Epoxy shop floor, polyaspartic topcoat", qty: 600, price: 5.75, unit: "sqft" }], isDemo: true },
+      { id: "Q-260013", contactId: "c2", status: "accepted", issued: day(-6), items: [{ desc: "Epoxy garage floor", qty: 400, price: 5.5, unit: "sqft" }, { desc: "Crack repair", qty: 1, price: 150 }], isDemo: true },
       { id: "Q-260012", contactId: "c1", status: "draft", issued: day(0), items: [{ desc: "Exterior repaint, two-story stucco", qty: 1, price: 6800 }], isDemo: true }
     ],
 
     jobs: [
-      { id: "j1", title: "Brooks garage floor", contactId: "c2", stage: "scheduled", value: 2400, start: day(5, 8, 0), isDemo: true },
+      { id: "j1", title: "Brooks garage floor", contactId: "c2", stage: "scheduled", value: 2350, start: day(5, 8, 0), isDemo: true },
       { id: "j2", title: "Rivera exterior repaint", contactId: "c1", stage: "estimate", value: 6800, start: day(1, 9, 30), isDemo: true },
-      { id: "j3", title: "Ortega shop floor", contactId: "c3", stage: "quoted", value: 3250, start: null, isDemo: true },
+      { id: "j3", title: "Ortega shop floor", contactId: "c3", stage: "quoted", value: 3450, start: null, isDemo: true },
       { id: "j4", title: "Whitfield interior", contactId: "c5", stage: "estimate", value: 3400, start: day(3, 13, 0), isDemo: true },
       { id: "j5", title: "Lake Mary office repaint", contactId: "c4", stage: "progress", value: 9200, start: day(-1, 7, 0), isDemo: true },
       { id: "j6", title: "Ortega driveway wash", contactId: "c3", stage: "done", value: 350, start: day(-2, 8, 0), isDemo: true }
