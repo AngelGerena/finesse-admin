@@ -603,6 +603,11 @@ body[data-theme="brand"] .feat-list li::before{background:#D9232A}
 
 /* garage floor packages */
 .pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 8px}
+.price-sq{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:2px solid var(--line);border-left:6px solid var(--paint);border-radius:calc(var(--r) * .6);padding:14px 16px;margin:8px 0 12px;background:var(--bg);max-width:100%}
+.price-sq small{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;line-height:1.3}
+.price-sq b{font-family:var(--font-d);font-weight:var(--dw);font-size:clamp(24px,7vw,34px);color:var(--paint);line-height:1.15;overflow-wrap:anywhere}
+.price-sq span{font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.35}
+body[data-theme="brand"] .price-sq b{color:#D9232A}
 .pkg{border:2px solid var(--line);border-radius:calc(var(--r) * .6);padding:10px 8px;text-align:center;background:var(--bg)}
 .pkg small{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .pkg b{display:block;font-family:var(--font-d);font-weight:var(--dw);font-size:24px;color:var(--paint);line-height:1.2}
@@ -628,7 +633,9 @@ body[data-theme="jobsite"] .btn-ghost-onpaint{background:#D9232A;color:#FFFFFF;b
 .done .see-admin+.btn{display:flex;margin:0 auto}
 
 /* ---------- hidden owner access (hold logo 5 s) ---------- */
-.nav .logo{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.nav .logo{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.nav .logo *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.nav .logo .gate-ring,.nav .logo .gate-tip{pointer-events:none}
 .gate-ring{position:absolute;inset:-7px;pointer-events:none;opacity:0;transition:opacity .2s}
 .gate-ring.on{opacity:1}
 .gate-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -671,3 +678,13 @@ body.gate-open{overflow:hidden}
 .gh-x svg{width:18px;height:18px;stroke:#55585E;stroke-width:2.2;stroke-linecap:round;fill:none}
 @media (prefers-reduced-motion:reduce){.gate,.gate-hint,.gate-dots.shake{animation:none}}
 .gate-hint{transition:opacity .2s}body.gate-holding .gate-hint{opacity:0;pointer-events:none}
+
+/* Mobile: never cut words off, even when the phone's text size is turned up */
+h1,h2,h3,h4,p,li,dt,dd,summary,label,small,b,strong,em,span,a,button{overflow-wrap:break-word}
+@media (max-width:560px){
+  body[data-theme="brand"] .painted h1,.painted h1{font-size:clamp(30px,10.4vw,46px);max-width:100%}
+  h2{max-width:100%}
+}
+.price-sq b{white-space:normal;word-break:keep-all;overflow-wrap:normal}
+.price-sq em{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-top:-2px}
+.pk-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:break-word}

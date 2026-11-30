@@ -52,7 +52,9 @@
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function money(n) { return "$" + Number(n || 0).toLocaleString("en-US"); }
+  function money(n) { n = Number(n || 0); return "$" + n.toLocaleString("en-US", n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function money2(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function lineQty(i) { return i.unit === "sqft" ? " · " + Number(i.qty).toLocaleString("en-US") + L(" sq ft × ", " pie² × ") + money2(i.price) : (i.qty > 1 ? " x" + i.qty : ""); }
   function fdate(iso) { if (!iso) return tr("Not set"); return new Date(iso).toLocaleDateString(lang === "es" ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric" }); }
   function ftime(iso) { return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }); }
   function fdt(iso) { return iso ? fdate(iso) + ", " + ftime(iso) : tr("Not scheduled"); }
@@ -70,7 +72,7 @@
   function quoteLink(q) {
     var c = contact(q.contactId), b = S.businessSettings;
     var data = { id: q.id, to: c.name, on: q.issued, lang: c.lang === "es" ? "es" : "en",
-      items: q.items.map(function (i) { return [i.desc, i.qty, i.price]; }), dep: b.depositPct,
+      items: q.items.map(function (i) { return [i.desc, i.qty, i.price, i.unit || ""]; }), dep: b.depositPct,
       biz: [b.businessName, b.phone, b.email, b.licenseNumber || ""] };
     if (/^https:\/\//.test(b.logoUrl || "")) data.logo = b.logoUrl; /* hosted logo travels with the link */
     var json = JSON.stringify(data), enc = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -86,7 +88,7 @@
   /* Who is signed in: set by the PIN screen on the website (Javier or Xiomara) */
   function userName() { var n = ""; try { n = localStorage.getItem("ja-admin-user") || ""; } catch (e) {} return n || S.businessSettings.ownerName; }
   window.JA_USER = userName;
-  function total(q) { return q.items.reduce(function (a, i) { return a + i.qty * i.price; }, 0); }
+  function total(q) { return Math.round(q.items.reduce(function (a, i) { return a + i.qty * i.price; }, 0) * 100) / 100; }
   function toast(msg) {
     var t = $("#toast"); t.textContent = tr(msg); t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2400);
@@ -311,7 +313,7 @@
       '<section class="card"><h3>Hours</h3><ul class="rows">' + b.hours.map(function (h) {
         return '<li class="row"><div class="grow"><b>' + h.day + "</b></div><span>" + (h.closed ? "Closed" : h.open + " - " + h.close) + "</span></li>";
       }).join("") + '</ul><h3 class="mt">Services and prices</h3><ul class="rows">' + S.services.map(function (s) {
-        return '<li class="row"><div class="grow"><b>' + esc(lang === "es" ? s.nameEs : s.nameEn) + "</b><small>" + esc(lang === "es" ? s.nameEn : s.nameEs) + "</small></div><span>" + (s.price ? money(s.price) : esc(tr(s.priceNote))) + "</span></li>";
+        return '<li class="row"><div class="grow"><b>' + esc(lang === "es" ? s.nameEs : s.nameEn) + "</b><small>" + esc(lang === "es" ? s.nameEn : s.nameEs) + "</small></div><span>" + (s.price ? (s.unit ? money2(s.price) : money(s.price)) + (s.priceMax ? " – " + money2(s.priceMax) : "") + (s.unit === "sqft" ? L(" / sq ft", " / pie²") : "") : esc(tr(s.priceNote))) + "</span></li>";
       }).join("") + '</ul><h3 class="mt">Demo data</h3><p class="muted small">This preview is filled with sample customers and jobs so you can try everything.</p><button class="btn danger" data-act="clearDemo">' + ic("trash") + "Clear demo data</button></section></div>" +
       '<section class="card tips-card" id="tipsCard"><h3>Help tips</h3><p class="muted small">Short tips that walk you through each page the first time you open it. On a computer, rest your mouse on a button to see what it does.</p>' +
       '<div class="tips-row"><button type="button" class="switch' + (tipsOn() ? " on" : "") + '" role="switch" aria-checked="' + tipsOn() + '" data-tip-act="toggle"><i></i><span>' + (tipsOn() ? L("Tips are on", "Consejos prendidos") : L("Tips are off", "Consejos apagados")) + "</span></button>" +
@@ -662,10 +664,14 @@
   function quoteForm(contactId, service, reqId) {
     var opts = S.contacts.map(function (c) { return '<option value="' + c.id + '"' + (c.id === contactId ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
     var svc = S.services.filter(function (s) { return s.nameEn === service; })[0];
+    if (!svc && /epoxy|floor|piso/i.test(service || "")) svc = S.services.filter(function (s) { return s.unit === "sqft"; })[0];
+    var sq = !!(svc && svc.unit === "sqft");
     modal(L("New quote ", "Nueva cotización ") + "Q-" + quoteSeq,
       '<form id="qForm" class="form"><label class="field"><span>Customer</span><select name="contact">' + opts + "</select></label>" +
-      '<label class="field"><span>Description</span><input name="desc" value="' + esc(svcName(service) || L("Exterior repaint", "Pintura exterior")) + '" required></label>' +
-      '<div class="two"><label class="field"><span>Qty</span><input name="qty" type="number" min="1" value="1" inputmode="numeric"></label><label class="field"><span>Price ($)</span><input name="price" type="number" min="0" value="' + (svc && svc.price ? svc.price : 2500) + '" inputmode="numeric"></label></div>' +
+      '<label class="field"><span>Description</span><input name="desc" value="' + esc(sq ? L("Epoxy floor, polyaspartic topcoat", "Piso epóxico, capa final poliaspártica") : (svcName(service) || L("Exterior repaint", "Pintura exterior"))) + '" required></label>' +
+      (sq ? '<p class="muted small">' + L("Epoxy is priced per square foot: ", "El epóxico se cobra por pie cuadrado: ") + money2(svc.price) + " – " + money2(svc.priceMax) + L(", depending on location.", ", según la ubicación.") + "</p>" : "") +
+      '<div class="two"><label class="field"><span>' + (sq ? L("Square feet", "Pies cuadrados") : "Qty") + '</span><input name="qty" type="number" min="1" step="1" value="' + (sq ? 400 : 1) + '" inputmode="numeric"></label><label class="field"><span>' + (sq ? L("Price per sq ft ($)", "Precio por pie² ($)") : "Price ($)") + '</span><input name="price" type="number" min="0" step="0.01" value="' + (svc && svc.price ? svc.price : 2500) + '" inputmode="decimal"></label></div>' +
+      '<input type="hidden" name="unit" value="' + (sq ? "sqft" : "") + '">' +
       '<p class="q-total">Total <b id="qTotal"></b><small id="qDep"></small></p><input type="hidden" name="req" value="' + (reqId || "") + '"></form>',
       '<button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn ghost" data-act="saveQuote" data-send="0">Save draft</button><button class="btn" data-act="saveQuote" data-send="1">Save and send</button>');
     var f = $("#qForm");
@@ -684,7 +690,7 @@
     newQuote: function (el) { quoteForm(el.dataset.contact, el.dataset.service, el.dataset.req); },
     saveQuote: function (el) {
       var f = $("#qForm"); if (!f.desc.value.trim()) { f.desc.focus(); return; }
-      var q = { id: "Q-" + quoteSeq++, contactId: f.contact.value, status: el.dataset.send === "1" ? "sent" : "draft", issued: new Date().toISOString(), items: [{ desc: f.desc.value.trim(), qty: Number(f.qty.value) || 1, price: Number(f.price.value) || 0 }] };
+      var q = { id: "Q-" + quoteSeq++, contactId: f.contact.value, status: el.dataset.send === "1" ? "sent" : "draft", issued: new Date().toISOString(), items: [{ desc: f.desc.value.trim(), qty: Number(f.qty.value) || 1, price: Number(f.price.value) || 0, unit: f.unit.value || undefined }] };
       S.quotes.unshift(q);
       if (f.req.value) setStatus(S.quoteRequests, f.req.value, "quoted", true);
       closeModal(); view = "quotes"; renderNav(); render();
@@ -701,7 +707,7 @@
       var q = S.quotes.filter(function (x) { return x.id === el.dataset.id; })[0], c = contact(q.contactId), b = S.businessSettings;
       var msg = quoteMsg(q), es = c.lang === "es";
       modal(q.id, '<div class="qdoc"><div class="qdoc-h">' + logoHtml("qdoc-logo") + '<div class="qdoc-biz"><b>' + esc(b.legalName || b.businessName) + "</b><small>" + esc(b.phone) + "<br>" + esc(b.email) + (b.licenseNumber ? "<br>Lic. " + esc(b.licenseNumber) : "") + "</small></div></div><p>" + L("Prepared for ", "Preparado para ") + "<b>" + esc(c.name) + "</b>" + L(" on ", " el ") + fdate(q.issued) + "</p>" +
-        q.items.map(function (i) { return '<div class="qline"><span>' + esc(i.desc) + (i.qty > 1 ? " x" + i.qty : "") + "</span><b>" + money(i.qty * i.price) + "</b></div>"; }).join("") +
+        q.items.map(function (i) { return '<div class="qline"><span>' + esc(i.desc) + lineQty(i) + "</span><b>" + money(i.qty * i.price) + "</b></div>"; }).join("") +
         '<div class="qline tot"><span>Total</span><b>' + money(total(q)) + '</b></div><div class="qline"><span>' + L("Deposit due to schedule (", "Depósito para agendar (") + b.depositPct + "%)</span><b>" + money(Math.round(total(q) * b.depositPct / 100)) + "</b></div></div>" +
         '<p class="muted small qshare-note">' + L("Your logo goes on every quote. The customer gets a link to this quote page, which they can save as a PDF.", "Tu logo sale en cada cotización. El cliente recibe un enlace a esta página, que puede guardar como PDF.") + (logoUrl() ? "" : " " + L("Upload your logo in Settings.", "Sube tu logo en Ajustes.")) + "</p>",
         '<button class="btn ghost" data-act="closeModal">Close</button>' +

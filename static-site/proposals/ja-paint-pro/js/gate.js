@@ -52,8 +52,14 @@
     }
     raf = requestAnimationFrame(tick);
   }
+  var sx = 0, sy = 0, holding = false;
   function down(e) {
     if (e.button !== undefined && e.button !== 0) return;
+    /* Android Chrome hands a held finger over to scrolling or the long-press menu (pointercancel)
+       unless we keep the pointer: capture it so small finger wobbles don't end the hold. */
+    if (e.pointerType && e.pointerType !== "mouse" && logo.setPointerCapture) { try { logo.setPointerCapture(e.pointerId); } catch (x) {} }
+    reset();
+    holding = true; sx = e.clientX; sy = e.clientY;
     fired = false; start = Date.now();
     raf = requestAnimationFrame(tick);
     timer = setTimeout(function () {
@@ -62,10 +68,20 @@
       openPad();
     }, HOLD_MS);
   }
-  function up() { if (!fired) reset(); }
+  function up() { holding = false; if (!fired) reset(); }
+  function move(e) {
+    if (!holding || fired) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (dx * dx + dy * dy > 28 * 28) up();          /* finger really moved: it's a scroll, not a hold */
+  }
   logo.addEventListener("pointerdown", down);
-  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { logo.addEventListener(ev, up); });
-  logo.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  logo.addEventListener("pointermove", move);
+  logo.addEventListener("pointerup", up);
+  logo.addEventListener("pointercancel", up);
+  logo.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") up(); });
+  /* stop the long-press link menu / link preview (Android) and the callout (iPhone) */
+  logo.addEventListener("contextmenu", function (e) { e.preventDefault(); e.stopPropagation(); return false; });
+  logo.addEventListener("touchstart", function () {}, { passive: true });
   logo.addEventListener("click", function (e) { if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); swallowClick = false; } }, true);
   logo.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
