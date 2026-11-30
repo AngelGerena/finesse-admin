@@ -688,3 +688,4 @@ h1,h2,h3,h4,p,li,dt,dd,summary,label,small,b,strong,em,span,a,button{overflow-wr
 .price-sq b{white-space:normal;word-break:keep-all;overflow-wrap:normal}
 .price-sq em{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-top:-2px}
 .pk-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:break-word}
+#gallery.is-off{display:none!important}
