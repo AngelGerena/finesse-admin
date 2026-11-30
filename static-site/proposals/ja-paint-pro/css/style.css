@@ -194,7 +194,7 @@ body[data-theme="estate"] .svc{border-color:#CDBA92}
 @media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
 
 /* before / after */
-.ba{position:relative;margin-top:36px;border-radius:var(--r);overflow:hidden;aspect-ratio:1024/688;max-height:620px;width:100%;box-shadow:0 30px 60px -36px rgba(0,0,0,.5);user-select:none}
+.ba{position:relative;margin-top:36px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;width:100%;max-width:880px;margin-left:auto;margin-right:auto;box-shadow:0 30px 60px -36px rgba(0,0,0,.5);user-select:none}
 .ba-layer{position:absolute;inset:0}
 .ba-layer svg{width:100%;height:100%}
 .ba-before{clip-path:inset(0 50% 0 0)}
