@@ -15,7 +15,7 @@
     { id: "moon", en: "Moon", es: "Moon", code: "FB509", base: "#d4d3d1", c: ["#cbc9c6", "#c2c0bc", "#b6b4b0", "#aaa9a4"] },
     { id: "almond-milk", en: "Almond Milk", es: "Almond Milk", code: "FB501", base: "#cbc6c0", c: ["#d7d5d2", "#b5aca3", "#e1e0df", "#8e7f74"] },
     { id: "plover", en: "Plover", es: "Plover", code: "FB502", base: "#b0a99e", c: ["#b8b2a8", "#a59c91", "#938a7a", "#c4c0ba"] },
-    { id: "flaxseed", en: "Flaxseed", es: "Flaxseed", code: "FB505", base: "#baac9b", c: ["#aea08e", "#9f907e", "#c2b8a8", "#877866"] },
+    { id: "agave", en: "Agave", es: "Agave", code: "FB529", base: "#afb0af", c: ["#babab8", "#c8c7c3", "#9aa2a3", "#6b898f"] },
     { id: "moose", en: "Moose", es: "Moose", code: "FB506", base: "#beafa0", c: ["#af9c8b", "#98816e", "#6f584a", "#c8c2b9"] },
     { id: "ocelot", en: "Ocelot", es: "Ocelot", code: "FB503", base: "#a39484", c: ["#988979", "#897b6c", "#766a5e", "#b6a897"] },
     { id: "burnt-wood", en: "Burnt Wood", es: "Burnt Wood", code: "FB504", base: "#3f3533", c: ["#382e2c", "#4d4340", "#635954", "#887c74"] }
