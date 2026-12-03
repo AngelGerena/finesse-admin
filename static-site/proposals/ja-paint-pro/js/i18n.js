@@ -184,7 +184,7 @@ window.JA_I18N = {
     "Hours and service area are placeholders until you confirm them.": "El horario y el área de servicio son de muestra hasta que los confirmes.",
     "We grind, repair and coat your garage floor with a tough epoxy base and decorative color flakes. It resists stains, oil, hot tires and Florida humidity, and it cleans up with a mop.": "Pulimos, reparamos y cubrimos el piso de tu garaje con una base de epoxy resistente y hojuelas decorativas de color. Resiste manchas, aceite, gomas calientes y la humedad de Florida, y se limpia con un mapo.",
     "Full flake finish": "Acabado con hojuelas completo",
-    "15 flake color blends": "15 combinaciones de colores de hojuelas",
+    "24 flake color blends": "24 combinaciones de colores de hojuelas",
     "Clear topcoat for shine and protection": "Capa transparente para brillo y protección",
     "Flake blend preview": "Muestra de hojuelas",
     "Epoxy Garage Floor": "Piso de Garaje en Epoxy",
