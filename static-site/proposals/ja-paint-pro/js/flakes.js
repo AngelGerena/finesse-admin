@@ -1,31 +1,40 @@
-/* JA Paint Pro: 15 popular flake blends, a tap-to-enlarge grid in the epoxy section.
+/* JA Paint Pro: all 24 Simiron Decorative Chip blends, a tap-to-enlarge grid in the epoxy section.
    Swatches are drawn in code (crisp at any size). To use a real photo for a blend,
    add  photo: "images/flakes/<file>.jpg"  to it and the photo is shown instead. */
 (function () {
   "use strict";
   var BLENDS = [
-    { id: "mackerel", en: "Mackerel", es: "Mackerel", code: "FB518", base: "#b8b8b3", c: ["#d3d2ce", "#93918e", "#636160", "#302f2e"] },
-    { id: "black-bean", en: "Black Bean", es: "Black Bean", code: "FB520", base: "#222121", c: ["#424242", "#2f2f2f", "#5b5a5c", "#989798"] },
-    { id: "rhino", en: "Rhino", es: "Rhino", code: "FB532", base: "#bcbbb9", c: ["#a4a3a2", "#8c8b8e", "#747379", "#5a5867"] },
-    { id: "husky-gray", en: "Husky Gray", es: "Husky Gray", code: "FB513", base: "#b6b5b4", c: ["#a7a7a6", "#bebebc", "#908f90", "#68686a"] },
-    { id: "gray-squirrel", en: "Gray Squirrel", es: "Gray Squirrel", code: "FB517", base: "#a6a29e", c: ["#b7b4b0", "#c8c6c2", "#908d8b", "#dcdad8"] },
-    { id: "bottlenose", en: "Bottlenose", es: "Bottlenose", code: "FB525", base: "#d0cec9", c: ["#dfddd9", "#bbbab8", "#94959a", "#59606f"] },
-    { id: "meteorite", en: "Meteorite", es: "Meteorite", code: "FB527", base: "#7d7c7e", c: ["#8e8e91", "#a3a5a7", "#6b6b6d", "#c6c5c5"] },
-    { id: "gray-parrot", en: "Gray Parrot", es: "Gray Parrot", code: "FB514", base: "#969694", c: ["#8c8b89", "#7c7b7a", "#a7a6a4", "#bdbcba"] },
-    { id: "moon", en: "Moon", es: "Moon", code: "FB509", base: "#d4d3d1", c: ["#cbc9c6", "#c2c0bc", "#b6b4b0", "#aaa9a4"] },
-    { id: "almond-milk", en: "Almond Milk", es: "Almond Milk", code: "FB501", base: "#cbc6c0", c: ["#d7d5d2", "#b5aca3", "#e1e0df", "#8e7f74"] },
-    { id: "plover", en: "Plover", es: "Plover", code: "FB502", base: "#b0a99e", c: ["#b8b2a8", "#a59c91", "#938a7a", "#c4c0ba"] },
-    { id: "agave", en: "Agave", es: "Agave", code: "FB529", base: "#afb0af", c: ["#babab8", "#c8c7c3", "#9aa2a3", "#6b898f"] },
-    { id: "moose", en: "Moose", es: "Moose", code: "FB506", base: "#beafa0", c: ["#af9c8b", "#98816e", "#6f584a", "#c8c2b9"] },
-    { id: "ocelot", en: "Ocelot", es: "Ocelot", code: "FB503", base: "#a39484", c: ["#988979", "#897b6c", "#766a5e", "#b6a897"] },
-    { id: "burnt-wood", en: "Burnt Wood", es: "Burnt Wood", code: "FB504", base: "#3f3533", c: ["#382e2c", "#4d4340", "#635954", "#887c74"] }
+    { id: "autumn-brown", en: "Autumn Brown", es: "Autumn Brown", code: "013", base: "#a99279", c: ["#857566", "#665b52", "#c3af99", "#ece1d2", "#413c38"] },
+    { id: "cabin-fever", en: "Cabin Fever", es: "Cabin Fever", code: "127", base: "#c1baab", c: ["#d5cdbd", "#f2ede1", "#a09b91", "#76726b", "#474541"] },
+    { id: "coyote", en: "Coyote", es: "Coyote", code: "513", base: "#d9d0c1", c: ["#c5bbac", "#eee6d8", "#ada396", "#8d8074", "#5e5650"] },
+    { id: "creekbed", en: "Creekbed", es: "Creekbed", code: "716", base: "#afa18c", c: ["#beaf9c", "#cfc1af", "#e8dcca", "#9a8c76", "#786a5a"] },
+    { id: "domino", en: "Domino", es: "Domino", code: "411", base: "#bbb7ad", c: ["#d4d0c6", "#f3efe4", "#9c9890", "#75726c", "#484542"] },
+    { id: "feather-gray", en: "Feather Gray", es: "Feather Gray", code: "905", base: "#cec8be", c: ["#ded9cf", "#beb9b0", "#f5f0e6", "#8f8a83", "#57534e"] },
+    { id: "glacier", en: "Glacier", es: "Glacier", code: "015", base: "#6e6d6c", c: ["#585756", "#868684", "#393938", "#a0a09f", "#b5b4b3"] },
+    { id: "gravel", en: "Gravel", es: "Gravel", code: "414", base: "#cfc9bf", c: ["#bbb7ae", "#e0dad1", "#f6f1e7", "#9d9b94", "#7d7d79"] },
+    { id: "nightfall", en: "Nightfall", es: "Nightfall", code: "715", base: "#898781", c: ["#7b7974", "#97948e", "#65645f", "#aaa7a0", "#464542"] },
+    { id: "orbit", en: "Orbit", es: "Orbit", code: "310", base: "#a9aeb2", c: ["#808997", "#e5e4de", "#63676d", "#415d8a", "#3b3f43"] },
+    { id: "outback", en: "Outback", es: "Outback", code: "517", base: "#e8caa4", c: ["#d1b08d", "#b89777", "#927c66", "#625449", "#f8e8d3"] },
+    { id: "safari", en: "Safari", es: "Safari", code: "504", base: "#bfa082", c: ["#b29475", "#caac8f", "#d5b79b", "#e2c5a9", "#8b725e"] },
+    { id: "shoreline", en: "Shoreline", es: "Shoreline", code: "421", base: "#d9c4a8", c: ["#e8d4b8", "#f9e9cc", "#c6b094", "#a89177", "#5f574f"] },
+    { id: "stargazer", en: "Stargazer", es: "Stargazer", code: "908", base: "#d1cac1", c: ["#c4beb5", "#dfd8cf", "#f6efe6", "#b3ada4", "#948f86"] },
+    { id: "stonewash", en: "Stonewash", es: "Stonewash", code: "708", base: "#a79f95", c: ["#b8ada2", "#8b8c8c", "#cbc0b5", "#e2d8cb", "#636a72"] },
+    { id: "tidal-wave", en: "Tidal Wave", es: "Tidal Wave", code: "807", base: "#d1cac1", c: ["#e3dbd0", "#beb9b3", "#f7f0e6", "#9ea0a2", "#767f83"] },
+    { id: "wombat", en: "Wombat", es: "Wombat", code: "616", base: "#84827c", c: ["#9a9791", "#bcb8b1", "#6f6d67", "#e5e1d9", "#474542"] },
+    { id: "denali", en: "Denali", es: "Denali", code: "", base: "#a29a8f", c: ["#999287", "#a9a196", "#857e76", "#b5ada2", "#57534f"] },
+    { id: "limestone", en: "Limestone", es: "Limestone", code: "", base: "#e3d9cd", c: ["#ece2d6", "#d8cec1", "#f6ece0", "#c5bbaf", "#9a9188"] },
+    { id: "syncopation", en: "Syncopation", es: "Syncopation", code: "", base: "#cfc5b8", c: ["#d8cdc1", "#c5baae", "#e2d7cb", "#f0e6da", "#938a7f"] },
+    { id: "basalt", en: "Basalt", es: "Basalt", code: "", base: "#8e8d8d", c: ["#838282", "#989696", "#a2a1a0", "#747474", "#b3b1b1"] },
+    { id: "carbon", en: "Carbon", es: "Carbon", code: "", base: "#4b4947", c: ["#565452", "#413f3e", "#373534", "#676563", "#292725"] },
+    { id: "dolerite", en: "Dolerite", es: "Dolerite", code: "", base: "#9f958a", c: ["#aba095", "#948a81", "#887e76", "#baafa5", "#766e69"] },
+    { id: "pumice", en: "Pumice", es: "Pumice", code: "", base: "#b9a797", c: ["#c3b0a0", "#af9d8d", "#cebbab", "#9f8f80", "#decbba"] }
   ];
   window.JA_FLAKES = BLENDS;
 
   var grid = document.getElementById("fpGrid"); if (!grid) return;
   var TX = {
-    en: { title: "15 popular flake blends", hint: "Tap a blend to see it bigger", book: "Book this blend", close: "Close", prev: "Previous blend", next: "Next blend", note: "Sherwin-Williams Deco Flake. Screen colors are close, not exact. Ask Javier for a real sample." },
-    es: { title: "15 combinaciones populares", hint: "Toca una combinación para verla más grande", book: "Reservar esta combinación", close: "Cerrar", prev: "Anterior", next: "Siguiente", note: "Sherwin-Williams Deco Flake. Los colores en pantalla son aproximados. Pídele a Javier una muestra real." }
+    en: { title: "24 flake blends", hint: "Tap a blend to see it bigger", book: "Book this blend", close: "Close", prev: "Previous blend", next: "Next blend", note: "Simiron Decorative Chip. Screen colors are close, not exact. Ask Javier for a real sample." },
+    es: { title: "24 combinaciones de hojuelas", hint: "Toca una combinación para verla más grande", book: "Reservar esta combinación", close: "Cerrar", prev: "Anterior", next: "Siguiente", note: "Simiron Decorative Chip. Los colores en pantalla son aproximados. Pídele a Javier una muestra real." }
   };
   function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
 
@@ -71,7 +80,7 @@
     var b = BLENDS[cur], L = lang(), t = TX[L];
     box.querySelector(".fp-big").innerHTML = media(b, true);
     box.querySelector(".fp-info b").textContent = b[L];
-    box.querySelector(".fp-info small").textContent = b.code + " · " + (cur + 1) + " / " + BLENDS.length + " · " + t.note;
+    box.querySelector(".fp-info small").textContent = (b.code ? "#" + b.code + " · " : "") + (cur + 1) + " / " + BLENDS.length + " · " + t.note;
     box.querySelector(".fp-book").textContent = t.book;
     box.querySelector(".fp-x").setAttribute("aria-label", t.close);
     box.querySelector('[data-a="prev"]').setAttribute("aria-label", t.prev);
@@ -81,7 +90,7 @@
   function open(i) { lastFocus = document.activeElement; show(i); box.hidden = false; document.documentElement.classList.add("fp-open"); box.querySelector(".fp-x").focus(); }
   function close() { box.hidden = true; document.documentElement.classList.remove("fp-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   function book() {
-    var name = BLENDS[cur][lang()] + " (SW " + BLENDS[cur].code + ")"; close();
+    var name = BLENDS[cur][lang()] + " (Simiron" + (BLENDS[cur].code ? " #" + BLENDS[cur].code : "") + ")"; close();
     var btn = document.querySelector('.svc-feature .svc-book'); if (btn) btn.click();
     setTimeout(function () {
       var note = document.querySelector('textarea[name="notes"]');
