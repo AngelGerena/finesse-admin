@@ -411,3 +411,8 @@ a.c-i:hover { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+@media (max-width: 640px) {
+  .l4 .b1 { width: 58vw; right: -26%; top: -10%; }
+  .l4 .b3 { width: 64px; right: 7%; bottom: 7%; }
+  .l4 .b2 { width: 46vw; left: -22%; bottom: -16%; }
+}
