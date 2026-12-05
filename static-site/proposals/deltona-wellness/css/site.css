@@ -39,7 +39,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* ---------- shared look scaffolding ---------- */
-.look {
+.look, .book {
   --bg: #fff; --surf: #F5EDE6; --ink: #2D3228; --muted: #5A5F55; --pri: #5B7A5E; --pri-ink: #fff; --pri-deep: #46614A;
   --acc: #C4896A; --acc-ink: #9A5F42; --gold: #B8913F; --line: #E6E0D8; --r: 16px; --btn-r: 999px;
   --disp: 'Playfair Display', Georgia, serif; --body: 'DM Sans', system-ui, sans-serif;
@@ -119,7 +119,7 @@ button { font: inherit; cursor: pointer; }
 .spec .ic { color: var(--pri); margin-top: 4px; }
 
 /* segmented tabs */
-.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); margin-bottom: 22px; max-width: 100%; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 7%, transparent); margin-bottom: 22px; max-width: 100%; }
 .seg button { border: 0; background: transparent; color: var(--ink); padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: var(--t-sm); min-height: 40px; transition: background-color .18s cubic-bezier(.22,1,.36,1), color .18s cubic-bezier(.22,1,.36,1); }
 .seg button[aria-selected="true"] { background: var(--pri); color: var(--pri-ink); }
 
@@ -181,14 +181,14 @@ a.c-i:hover { background: var(--bg); }
 .hero-sub { max-width: 52ch; }
 
 /* ---------- booking dialog ---------- */
-.book { border: 0; padding: 0; border-radius: 22px; width: min(440px, calc(100% - 32px)); box-shadow: 0 30px 80px rgba(30, 34, 28, .3); color: var(--ink, #2D3228); font-family: var(--body, 'DM Sans', sans-serif); background: #fff; }
+.book { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100% - 32px); overflow: auto; border: 0; padding: 0; border-radius: 22px; width: min(440px, calc(100% - 32px)); box-shadow: 0 30px 80px rgba(30, 34, 28, .3); color: var(--ink, #2D3228); font-family: var(--body, 'DM Sans', sans-serif); background: #fff; }
 .book::backdrop { background: rgba(35, 40, 32, .45); }
 .book-in { padding: 28px 24px 24px; position: relative; }
 .book h3 { font-family: var(--disp, Georgia, serif); font-size: 1.5rem; line-height: 1.2; padding-right: 44px; margin-bottom: 4px; }
 .book-price { font-weight: 700; color: var(--acc-ink, #9A5F42); margin-bottom: 12px; }
 .book p { font-size: .9375rem; color: #4d5249; }
 .book-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 14px; }
-.book-actions .btn { flex: 1 1 160px; }
+.book-actions .btn { flex: 1 1 100%; }
 .book-alt a { color: var(--pri, #5B7A5E); font-weight: 600; }
 .book-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E6E0D8; background: #fff; display: grid; place-items: center; color: #2D3228; }
 
