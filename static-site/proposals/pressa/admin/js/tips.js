@@ -9,7 +9,7 @@
   var KEY_ON = "pressa-tips-on", KEY_SEEN = "pressa-tips-seen";
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function isOn() { return store(KEY_ON) !== "0"; }
-  /* tips are remembered per person, so Hiram and Felix each get the full tour */
+  /* tips are remembered per person (Hiram is the only admin) */
   function seenKey() { var u = window.PRESSA_USER ? window.PRESSA_USER() : ""; return KEY_SEEN + (u ? "-" + u.toLowerCase() : ""); }
   function seen() { try { return JSON.parse(store(seenKey()) || "[]"); } catch (e) { return []; } }
   function markSeen(v) { var s = seen(); if (s.indexOf(v) < 0) { s.push(v); store(seenKey(), JSON.stringify(s)); } }

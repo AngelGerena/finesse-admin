@@ -1,5 +1,5 @@
 /* Pressa: hidden owner access (works on phones and computers).
-   Press and hold the logo (top left) for 5 seconds -> PIN pad -> who's signing in -> admin portal.
+   Press and hold the logo (top left) for 5 seconds -> PIN pad -> admin portal (Hiram is the only admin).
    Visitors never see anything: a normal tap still scrolls to the top, and the hold ring only
    appears after the first second of holding.
    PREVIEW: the PIN is checked here in the browser so the demo works anywhere. In the live build
@@ -9,14 +9,14 @@
   var HOLD_MS = 5000, SHOW_RING_AFTER = 900;
   var PIN = "3010";                 /* preview only: last 4 of Hiram's phone */
   var ADMIN_URL = "admin/";
-  var USERS = [{ id: "hiram", name: "Hiram" }, { id: "felix", name: "Felix" }];
+  var OWNER = "Hiram";             /* the only admin of the back office */
   var MAX_TRIES = 5, LOCK_MS = 60000;
 
   var TX = {
     en: { title: "Owner access", enter: "Enter your PIN", wrong: "That PIN didn't match. Try again.", locked: "Too many tries. Wait a minute and try again.",
-          who: "Who's signing in?", cancel: "Cancel", del: "Delete", hold: "Keep holding", opening: "Opening your portal" },
+          cancel: "Cancel", del: "Delete", hold: "Keep holding", opening: "Opening your portal" },
     es: { title: "Acceso del dueño", enter: "Escriba su PIN", wrong: "Ese PIN no coincide. Intente otra vez.", locked: "Demasiados intentos. Espere un minuto e intente otra vez.",
-          who: "¿Quién está entrando?", cancel: "Cancelar", del: "Borrar", hold: "Siga presionando", opening: "Abriendo su panel" }
+          cancel: "Cancelar", del: "Borrar", hold: "Siga presionando", opening: "Abriendo su panel" }
   };
   function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
   function t(k) { return TX[lang()][k]; }
@@ -107,12 +107,10 @@
       '<div class="gate-keys">' + keys + '</div>' +
       '<button type="button" class="gate-cancel" data-k="cancel">' + t("cancel") + '</button></div>';
   }
-  function renderWho() {
-    ov.innerHTML = '<div class="gate-card"><div class="gate-logo">' + '<img src="images/pressa-logo-light.png" alt="">' + '</div>' +
-      '<h2>' + t("who") + '</h2><div class="gate-who">' +
-      USERS.map(function (u) { return '<button type="button" class="gw" data-u="' + u.id + '"><span class="gw-av">' + u.name.charAt(0) + '</span>' + u.name + '</button>'; }).join("") +
-      '</div><button type="button" class="gate-cancel" data-k="cancel">' + t("cancel") + '</button></div>';
-    var b = ov.querySelector(".gw"); if (b) b.focus();
+  function enter() {
+    try { localStorage.setItem("pressa-admin-user", OWNER); sessionStorage.setItem("pressa-owner", "1"); } catch (x) {}
+    ov.innerHTML = '<div class="gate-card"><div class="gate-logo"><img src="images/pressa-logo-light.png" alt=""></div><div class="gate-go"><span class="gate-spin"></span>' + t("opening") + "</div></div>";
+    setTimeout(function () { location.href = ADMIN_URL; }, 450);
   }
   function press(k) {
     if (k === "cancel") return close();
@@ -122,7 +120,7 @@
     entry += k; render();
     if (entry.length === 4) {
       setTimeout(function () {
-        if (entry === PIN) { tries = 0; renderWho(); }
+        if (entry === PIN) { tries = 0; enter(); }
         else {
           tries++; entry = "";
           if (tries >= MAX_TRIES) { lockedUntil = Date.now() + LOCK_MS; tries = 0; render(t("locked"), true); }
@@ -134,15 +132,8 @@
   }
   document.addEventListener("click", function (e) {
     if (!ov) return;
-    var k = e.target.closest("[data-k]"), u = e.target.closest("[data-u]");
+    var k = e.target.closest("[data-k]");
     if (k) { e.preventDefault(); press(k.getAttribute("data-k")); }
-    else if (u) {
-      e.preventDefault();
-      var who = u.getAttribute("data-u"), user = USERS.filter(function (x) { return x.id === who; })[0];
-      try { localStorage.setItem("pressa-admin-user", user.name); sessionStorage.setItem("pressa-owner", "1"); } catch (x) {}
-      ov.querySelector(".gate-card").innerHTML = '<div class="gate-go"><span class="gate-spin"></span>' + t("opening") + "</div>";
-      setTimeout(function () { location.href = ADMIN_URL; }, 450);
-    }
   });
   document.addEventListener("keydown", function (e) {
     if (!ov) return;
@@ -151,10 +142,10 @@
     else if (e.key === "Backspace" && ov.querySelector(".gate-keys")) { press("del"); e.preventDefault(); }
   });
 
-  /* ---------- preview tip for Hiram and Felix (removed in the live build) ---------- */
+  /* ---------- preview tip for Hiram (removed in the live build) ---------- */
   var HINT = {
-    en: '<b>Hiram and Felix:</b> press and hold the Pressa logo at the top left for 5 seconds to open your back office. Preview PIN: <b>' + PIN + '</b>',
-    es: '<b>Hiram y Felix:</b> mantengan presionado el logo de Pressa arriba a la izquierda por 5 segundos para abrir su panel. PIN de prueba: <b>' + PIN + '</b>'
+    en: '<b>Hiram:</b> press and hold the Pressa logo at the top left for 5 seconds to open your back office. Preview PIN: <b>' + PIN + '</b>',
+    es: '<b>Hiram:</b> mantenga presionado el logo de Pressa arriba a la izquierda por 5 segundos para abrir su panel. PIN de prueba: <b>' + PIN + '</b>'
   };
   var hintOff = false; try { hintOff = localStorage.getItem("pressa-gate-hint") === "off"; } catch (x) {}
   if (!hintOff) {
