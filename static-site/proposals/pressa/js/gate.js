@@ -144,8 +144,8 @@
 
   /* ---------- preview tip for Hiram (removed in the live build) ---------- */
   var HINT = {
-    en: '<b>Hiram:</b> press and hold the Pressa logo at the top left for 5 seconds to open your back office. Preview PIN: <b>' + PIN + '</b>',
-    es: '<b>Hiram:</b> mantenga presionado el logo de Pressa arriba a la izquierda por 5 segundos para abrir su panel. PIN de prueba: <b>' + PIN + '</b>'
+    en: '<b>Hiram:</b> press and hold the Pressa logo at the top left for 5 seconds to open your back office.',
+    es: '<b>Hiram:</b> mantenga presionado el logo de Pressa arriba a la izquierda por 5 segundos para abrir su panel.'
   };
   var hintOff = false; try { hintOff = localStorage.getItem("pressa-gate-hint") === "off"; } catch (x) {}
   if (!hintOff) {
