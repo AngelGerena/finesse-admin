@@ -74,6 +74,14 @@
         d: ["Every save is kept here. Tap Restore on any version to put your website back the way it was.", "Cada vez que guardas queda aquí. Toca Restaurar en cualquier versión para dejar tu sitio como estaba."] }
     ],
     media: [
+      { sel: "#ytCard", t: ["Videos from YouTube", "Videos de YouTube"],
+        d: ["New: put any YouTube video on your website. There's no size limit, because YouTube holds the video. Your uploaded videos stay as they are.", "Nuevo: pon cualquier video de YouTube en tu sitio. No tiene límite de tamaño porque YouTube guarda el video. Tus videos subidos se quedan como están."] },
+      { sel: "#ytUrl", t: ["Paste the link", "Pega el enlace"],
+        d: ["On YouTube, tap Share, then Copy link. Paste it here, or tap Paste. The video and its title show up right away.", "En YouTube toca Compartir y luego Copiar enlace. Pégalo aquí o toca Pegar. El video y su título salen de inmediato."] },
+      { sel: "#ytPlace", t: ["Pick where it shows", "Escoge dónde sale"],
+        d: ["More videos adds it under See it in action (up to 6). Main video swaps your main video, and Use my uploaded video brings yours back anytime.", "Más videos lo pone debajo de Míralo en acción (hasta 6). Video principal cambia tu video principal, y Usar mi video subido trae el tuyo cuando quieras."] },
+      { sel: "#ytCard .yt-row", t: ["Order, hide or remove", "Ordena, oculta o quita"],
+        d: ["Use the arrows to change the order, Live to hide one, and the trash button to take it off your website. It stays on YouTube.", "Usa las flechas para cambiar el orden, En vivo para ocultar uno y el botón de borrar para quitarlo de tu sitio. Se queda en YouTube."] },
       { sel: "#slotGrid", t: ["Every photo and video on your site", "Cada foto y video de tu sitio"],
         d: ["Each card is one spot on your website. It says where it shows up.", "Cada tarjeta es un lugar de tu sitio. Te dice dónde sale."] },
       { sel: "#slotGrid .slot-row label.btn", t: ["Replace", "Reemplazar"],
@@ -84,6 +92,16 @@
         d: ["Live shows on your website. Tap it to hide a photo without deleting it.", "En vivo sale en tu sitio. Tócalo para ocultar una foto sin borrarla."] },
       { sel: "#galTabs", t: ["Nothing is lost", "Nada se pierde"],
         d: ["Deleted photos wait in Trash, so you can restore them anytime.", "Las fotos que borras esperan en la Papelera, así que las puedes restaurar cuando quieras."] }
+    ],
+    "media:yt": [
+      { sel: "#ytCard", t: ["Videos from YouTube", "Videos de YouTube"],
+        d: ["New: put any YouTube video on your website. There's no size limit, because YouTube holds the video. Your uploaded videos stay as they are.", "Nuevo: pon cualquier video de YouTube en tu sitio. No tiene límite de tamaño porque YouTube guarda el video. Tus videos subidos se quedan como están."] },
+      { sel: "#ytUrl", t: ["Paste the link", "Pega el enlace"],
+        d: ["On YouTube, tap Share, then Copy link. Paste it here, or tap Paste. The video and its title show up right away.", "En YouTube toca Compartir y luego Copiar enlace. Pégalo aquí o toca Pegar. El video y su título salen de inmediato."] },
+      { sel: "#ytPlace", t: ["Pick where it shows", "Escoge dónde sale"],
+        d: ["More videos adds it under See it in action (up to 6). Main video swaps your main video, and Use my uploaded video brings yours back anytime.", "Más videos lo pone debajo de Míralo en acción (hasta 6). Video principal cambia tu video principal, y Usar mi video subido trae el tuyo cuando quieras."] },
+      { sel: "#ytCard .yt-row", t: ["Order, hide or remove", "Ordena, oculta o quita"],
+        d: ["Use the arrows to change the order, Live to hide one, and the trash button to take it off your website. It stays on YouTube.", "Usa las flechas para cambiar el orden, En vivo para ocultar uno y el botón de borrar para quitarlo de tu sitio. Se queda en YouTube."] },
     ],
     look: [
       { sel: "#looks", t: ["Four looks, one website", "Cuatro estilos, un sitio"],
@@ -116,6 +134,13 @@
     galDel: ["Move to Trash. You can restore it later", "Mover a la Papelera. La puedes restaurar después"],
     galRestore: ["Put it back where it was", "Devuélvela a donde estaba"],
     galPurge: ["Remove it for good", "Bórrala para siempre"],
+    ytPaste: ["Paste the YouTube link you copied", "Pega el enlace de YouTube que copiaste"],
+    ytAdd: ["Put this YouTube video on your website", "Pon este video de YouTube en tu sitio"],
+    "ytMove:-1": ["Move this video up", "Sube este video"],
+    "ytMove:1": ["Move this video down", "Baja este video"],
+    ytHide: ["Show or hide this video on your website", "Muestra u oculta este video en tu sitio"],
+    ytDel: ["Take this video off your website. It stays on YouTube", "Quita este video de tu sitio. Se queda en YouTube"],
+    ytMainOff: ["Go back to your uploaded main video", "Regresa a tu video principal subido"],
     slotReset: ["Put back the photo Finesse Media delivered", "Devuelve la foto que entregó Finesse Media"],
     seSave: ["Put your changes on your website", "Pon tus cambios en tu sitio web"],
     seDiscard: ["Throw away what you typed since the last save", "Borra lo que escribiste desde la última vez que guardaste"],
@@ -193,7 +218,7 @@
     if (document.querySelector("#modal:not([hidden])") && !manual) return;
     var steps = stepsFor(view);
     if (!steps.length) return;
-    markSeen(view);
+    markSeen(view); if (view === "media") markSeen("media:yt");
     trail = { view: view, steps: steps, i: 0 };
     shield.hidden = false; bub.hidden = false;
     document.body.classList.add("tips-active");
@@ -344,6 +369,7 @@
     if (e.detail.view !== lastView) { lastView = e.detail.view; hideHover(); closeMenu(); if (trail && trail.view !== lastView) stop(); }
     if (trail) { setTimeout(show, 0); return; } /* re-render during a trail: re-point at the fresh element */
     if (isOn() && seen().indexOf(lastView) < 0) setTimeout(function () { if (!trail && window.PRESSA_ADMIN.view() === lastView) start(lastView, false); }, 500);
+    else if (isOn() && lastView === "media" && seen().indexOf("media:yt") < 0) setTimeout(function () { if (!trail && window.PRESSA_ADMIN.view() === "media") start("media:yt", false); }, 500);
   });
 
   window.PRESSA_TIPS = { on: isOn, set: setOn, start: start, stop: stop };
