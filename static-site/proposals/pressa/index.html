@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;800&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261207p">
+<link rel="stylesheet" href="css/style.css?v=20261208y">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -331,8 +331,12 @@
         </video>
         <button class="cine-play" id="cinePlay" aria-label="Play video">
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="cine-label"><span data-l="en" data-ek="t065">Play with sound</span><span data-l="es" data-ek="t065">Reproducir con sonido</span> · 1:14</span>
+          <span class="cine-label"><span data-l="en" data-ek="t065">Play with sound</span><span data-l="es" data-ek="t065">Reproducir con sonido</span><span class="cine-dur"> · 1:14</span></span>
         </button>
+      </div>
+      <div class="yt-block" id="ytBlock" hidden>
+        <p class="yt-h"><span data-l="en">More videos</span><span data-l="es">Más videos</span></p>
+        <div class="yt-grid" id="ytGrid"></div>
       </div>
     </div>
   </section>
@@ -586,8 +590,8 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/site-fields.js?v=20261207p"></script>
-<script src="js/media-store.js?v=20261207p"></script>
+<script src="js/site-fields.js?v=20261208y"></script>
+<script src="js/media-store.js?v=20261208y"></script>
 <!-- 3D viewer pop-up -->
 <div class="v3d" id="v3d" hidden role="dialog" aria-modal="true" aria-labelledby="v3dTitle">
   <div class="v3d-box">
@@ -618,9 +622,10 @@
     <p class="v3d-hint"><span class="v3d-h-touch"><span data-l="en">Drag to spin. Pinch to zoom. Two fingers to move.</span><span data-l="es">Arrastra para girar. Pellizca para acercar. Dos dedos para mover.</span></span><span class="v3d-h-mouse"><span data-l="en">Drag to spin. Scroll to zoom. Right-click and drag to move.</span><span data-l="es">Arrastra para girar. Usa la rueda para acercar. Clic derecho y arrastra para mover.</span></span></p>
   </div>
 </div>
-<script src="js/app.js?v=20261207p"></script>
-<script src="js/live.js?v=20261207p"></script>
-<script src="js/gate.js?v=20261207p"></script>
-<script src="js/viewer3d.js?v=20261207p"></script>
+<script src="js/app.js?v=20261208y"></script>
+<script src="js/live.js?v=20261208y"></script>
+<script src="js/youtube.js?v=20261208y"></script>
+<script src="js/gate.js?v=20261208y"></script>
+<script src="js/viewer3d.js?v=20261208y"></script>
 </body>
 </html>

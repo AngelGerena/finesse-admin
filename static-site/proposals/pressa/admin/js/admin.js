@@ -245,7 +245,7 @@
     g.forEach(function (m) { if (m.deleted) { c.trash++; return; } c.all++; if (m.published) c.live++; else c.hidden++; });
     var list = g.filter(function (m) { return galTab === "trash" ? m.deleted : !m.deleted && (galTab === "all" || (galTab === "live" ? m.published : !m.published)); });
     var tabs = [["all", L("All", "Todas"), c.all], ["live", L("Live", "En vivo"), c.live], ["hidden", L("Hidden", "Ocultas"), c.hidden], ["trash", L("Trash", "Papelera"), c.trash]];
-    return head(L("Photos & videos", "Fotos y videos"), L("Replace any photo or video on your website, and manage the From the shop floor gallery.", "Reemplaza cualquier foto o video de tu sitio y maneja la galería Desde el taller.")) +
+    return head(L("Photos & videos", "Fotos y videos"), L("Replace any photo or video on your website, and manage the From the shop floor gallery.", "Reemplaza cualquier foto o video de tu sitio y maneja la galería Desde el taller.")) + ytCard() +
       '<section class="card"><div class="card-h"><h3>' + L("Photos and videos on your website", "Fotos y videos en tu sitio") + '</h3></div><p class="muted small">' + L("Tap Replace to swap one. The design stays the same, only the picture changes. Use original puts back the one Finesse Media delivered.", "Toca Reemplazar para cambiar una. El diseño se queda igual, solo cambia la imagen. Usar original devuelve la que entregó Finesse Media.") + '</p><div class="slots" id="slotGrid">' +
         SLOTS.map(function (s) {
           var r = slotRec(s.id), src = r ? r._url : s.src, isVid = r ? r.kind === "video" : s.kind === "video";
@@ -259,6 +259,70 @@
         '<div class="seg-tabs" id="galTabs">' + tabs.map(function (t) { return '<button class="' + (galTab === t[0] ? "on" : "") + '" data-act="galTab" data-tab="' + t[0] + '">' + t[1] + " (" + t[2] + ")</button>"; }).join("") + "</div>" +
         (list.length ? '<div class="gal">' + list.map(galCard).join("") + "</div>" : empty(galTab === "trash" ? L("Trash is empty.", "La papelera está vacía.") : galTab === "hidden" ? L("Nothing hidden. Everything here is on your website.", "Nada oculto. Todo lo de aquí está en tu sitio.") : L("No photos yet. Add your first one above.", "Todavía no hay fotos. Agrega la primera arriba."), "image")) +
       "</section>";
+  }
+  /* ---------- YouTube videos (an extra way to add video; uploads stay as they are) ---------- */
+  var YT_MAX = 6, ytDraft = { url: "", vid: "", title: "", place: "section", status: "" };
+  function ytData() { var d = readJ("pressa-youtube", null) || {}; return { main: d.main && d.main.vid ? d.main : null, list: Array.isArray(d.list) ? d.list : [] }; }
+  function ytSave(d) { writeJ("pressa-youtube", d); }
+  function ytId(u) {
+    u = String(u || "").trim(); if (!u) return "";
+    if (/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
+    var m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    return m ? m[1] : "";
+  }
+  function ytThumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
+  function ytCard() {
+    var d = ytData(), shown = d.list.filter(function (v) { return !v.hidden; }).length, full = d.list.length >= YT_MAX, x = ytDraft;
+    var prev = x.vid ? '<div class="yt-prev"><img src="' + ytThumb(x.vid) + '" alt=""><div><b>' + esc(x.title || L("YouTube video", "Video de YouTube")) + '</b><small class="' + (x.status === "blocked" ? "bad" : "good") + '">' + (x.status === "blocked" ? L("This video doesn't allow playing on other websites. Pick another one.", "Este video no permite reproducirse en otros sitios. Escoge otro.") : ic("check") + L("Video found", "Video encontrado")) + "</small></div></div>"
+      : (x.url ? '<p class="yt-err">' + L("That doesn't look like a YouTube link. Copy it from the Share button on YouTube.", "Eso no parece un enlace de YouTube. Cópialo del botón Compartir en YouTube.") + "</p>" : "");
+    var rows = d.list.map(function (v, i) {
+      return '<div class="yt-row' + (v.hidden ? " off" : "") + '"><img src="' + ytThumb(v.vid) + '" alt=""><input class="yt-name" data-id="' + esc(v.id) + '" value="' + esc(v.title) + '" maxlength="80" aria-label="' + L("Title", "Título") + '">' +
+        '<div class="yt-acts"><button class="btn xs ghost" data-act="ytMove" data-id="' + esc(v.id) + '" data-dir="-1"' + (i ? "" : " disabled") + ' aria-label="' + L("Move up", "Subir") + '"><span class="yt-arr up">' + ic("chev") + "</span>" + '</button><button class="btn xs ghost" data-act="ytMove" data-id="' + esc(v.id) + '" data-dir="1"' + (i < d.list.length - 1 ? "" : " disabled") + ' aria-label="' + L("Move down", "Bajar") + '"><span class="yt-arr">' + ic("chev") + "</span>" + "</button>" +
+        '<button class="btn xs ' + (v.hidden ? "ghost" : "") + '" data-act="ytHide" data-id="' + esc(v.id) + '" aria-pressed="' + !v.hidden + '">' + (v.hidden ? L("Hidden", "Oculto") : L("Live", "En vivo")) + '</button><button class="btn xs ghost danger-t" data-act="ytDel" data-id="' + esc(v.id) + '" aria-label="' + L("Delete", "Borrar") + '">' + ic("trash") + "</button></div></div>";
+    }).join("");
+    return '<section class="card" id="ytCard"><div class="card-h"><div><h3>' + ic("yt") + " " + L("YouTube videos", "Videos de YouTube") + '</h3><small>' + L("Paste a YouTube link. It plays inside your website. Your uploaded videos stay as they are.", "Pega un enlace de YouTube. Se reproduce dentro de tu sitio. Tus videos subidos se quedan como están.") + "</small></div></div>" +
+      '<form class="form" id="ytForm" autocomplete="off"><label class="field"><span>' + L("YouTube link", "Enlace de YouTube") + '</span><div class="yt-in"><input id="ytUrl" type="url" inputmode="url" placeholder="https://youtu.be/…" value="' + esc(x.url) + '"><button type="button" class="btn sm ghost" data-act="ytPaste">' + L("Paste", "Pegar") + "</button></div></label>" +
+      '<div id="ytPrev">' + prev + "</div>" +
+      '<label class="field"><span>' + L("Title on your website", "Título en tu sitio") + '</span><input id="ytTitle" maxlength="80" value="' + esc(x.title) + '" placeholder="' + L("Pressa in the shop", "Pressa en el taller") + '"></label>' +
+      '<label class="field"><span>' + L("Where it shows", "Dónde se muestra") + '</span><select id="ytPlace"><option value="section"' + (x.place === "section" ? " selected" : "") + ">" + L("More videos section", "Sección Más videos") + '</option><option value="main"' + (x.place === "main" ? " selected" : "") + ">" + L("Main video (replaces it)", "Video principal (lo reemplaza)") + "</option></select></label>" +
+      '<div class="form-foot"><small class="muted">' + L(shown + " of " + YT_MAX + " in More videos", shown + " de " + YT_MAX + " en Más videos") + '</small><button class="btn" data-act="ytAdd">' + ic("plus") + L("Add to my website", "Agregar a mi sitio") + "</button></div></form>" +
+      (d.main ? '<div class="yt-main-row"><img src="' + ytThumb(d.main.vid) + '" alt=""><div><b>' + L("Main video: YouTube", "Video principal: YouTube") + "</b><small>" + esc(d.main.title) + '</small></div><button class="btn sm ghost" data-act="ytMainOff">' + ic("refresh") + L("Use my uploaded video", "Usar mi video subido") + "</button></div>" : "") +
+      (d.list.length ? '<p class="muted small yt-lh">' + L("In More videos", "En Más videos") + " (" + d.list.length + "/" + YT_MAX + ")</p>" + rows : "") +
+      (full ? '<p class="muted small">' + L("More videos is full (6). Delete one to add another.", "Más videos está lleno (6). Borra uno para agregar otro.") + "</p>" : "") +
+      "</section>";
+  }
+  function ytCheck(id) {
+    // looks up the title and whether the owner allows playing on other sites
+    var u = "https://www.youtube.com/watch?v=" + id;
+    function done(j, blocked) {
+      if (ytDraft.vid !== id) return;
+      if (j && j.title && !ytDraft.titleTyped) { ytDraft.title = j.title; var t = $("#ytTitle"); if (t) t.value = j.title; }
+      ytDraft.status = blocked ? "blocked" : "ok"; ytRedraw(true);
+    }
+    fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(u)).then(function (r) {
+      if (r.status === 401 || r.status === 403) return done(null, true);
+      if (!r.ok) throw 0; return r.json().then(function (j) { done(j, false); });
+    }).catch(function () {
+      fetch("https://noembed.com/embed?url=" + encodeURIComponent(u)).then(function (r) { return r.json(); }).then(function (j) { done(j && !j.error ? j : null, false); }).catch(function () { done(null, false); });
+    });
+  }
+  function ytInput(v) {
+    ytDraft.url = v; var id = ytId(v);
+    if (id !== ytDraft.vid) { ytDraft.vid = id; ytDraft.status = ""; if (!ytDraft.titleTyped) ytDraft.title = ""; if (id) ytCheck(id); }
+    ytRedraw(true);
+  }
+  function ytRedraw(keepFocus) {
+    var c = $("#ytCard"); if (!c) return;
+    var a = document.activeElement, fid = a && a.id, pos = a && a.selectionStart;
+    c.outerHTML = ytCard(); wireYT();
+    if (keepFocus && fid) { var f = document.getElementById(fid); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (e) {} } }
+  }
+  function wireYT() {
+    var f = $("#ytForm"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); ACT.ytAdd(); });
+    var yu = $("#ytUrl"); if (yu) yu.addEventListener("input", function () { ytInput(yu.value); });
+    var yt = $("#ytTitle"); if (yt) yt.addEventListener("input", function () { ytDraft.title = yt.value; ytDraft.titleTyped = !!yt.value.trim(); });
+    var yp = $("#ytPlace"); if (yp) yp.addEventListener("change", function () { ytDraft.place = yp.value; });
+    $$(".yt-name").forEach(function (n) { n.addEventListener("change", function () { var d = ytData(), t = n.value.trim(); if (!t) { n.value = (d.list.filter(function (v) { return v.id === n.dataset.id; })[0] || {}).title || ""; return; } d.list.forEach(function (v) { if (v.id === n.dataset.id) v.title = t; }); ytSave(d); toast(L("Saved", "Guardado")); }); });
   }
   function galCard(m) {
     var media = m.kind === "video" ? '<div class="gal-media is-video"><video src="' + esc(m.src) + '#t=0.1" muted playsinline preload="metadata"></video><i class="gal-play" aria-hidden="true"></i><span class="gal-kind">Video</span></div>' : '<div class="gal-media"><img src="' + esc(m.src) + '" alt="' + esc(m.alt) + '" loading="lazy"></div>';
@@ -458,6 +522,7 @@
     });
   }
   function wire() {
+    wireYT();
     wireSite();
     dirty("#storeForm", "#storeSave", "#storeSaved", function (d) {
       var p = Math.round(Number(d.price));
@@ -527,6 +592,34 @@
         '<button class="btn ghost" data-act="closeModal">' + L("Cancel", "Cancelar") + '</button><button class="btn danger" data-act="galPurgeGo" data-id="' + el.dataset.id + '">' + L("Delete forever", "Borrar para siempre") + "</button>");
     },
     galPurgeGo: function (el) { var m = galById(el.dataset.id); if (!m) return; m.purged = true; galSave(m).then(loadUps).then(function () { closeModal(); render(); toast(L("Deleted for good", "Borrada para siempre")); }); },
+    ytPaste: function () {
+      if (!navigator.clipboard || !navigator.clipboard.readText) { $("#ytUrl").focus(); toast(L("Press and hold the box, then Paste.", "Mantén presionada la caja y toca Pegar.")); return; }
+      navigator.clipboard.readText().then(function (t) { ytInput(t || ""); }).catch(function () { $("#ytUrl").focus(); toast(L("Press and hold the box, then Paste.", "Mantén presionada la caja y toca Pegar.")); });
+    },
+    ytAdd: function () {
+      var x = ytDraft, d = ytData();
+      x.title = ($("#ytTitle").value || "").trim(); x.place = $("#ytPlace").value;
+      if (!x.vid) { $("#ytUrl").focus(); toast(L("Paste a YouTube link first.", "Primero pega un enlace de YouTube.")); return; }
+      if (x.status === "blocked") { toast(L("That video can't play on other websites. Pick another one.", "Ese video no se puede reproducir en otros sitios. Escoge otro.")); return; }
+      if (!x.title) { $("#ytTitle").focus(); toast(L("Give it a title.", "Ponle un título.")); return; }
+      if (x.place === "main") { d.main = { vid: x.vid, title: x.title, at: Date.now() }; }
+      else {
+        if (d.list.length >= YT_MAX) { toast(L("More videos is full (6). Delete one first.", "Más videos está lleno (6). Borra uno primero.")); return; }
+        if (d.list.some(function (v) { return v.vid === x.vid; })) { toast(L("That video is already on your website.", "Ese video ya está en tu sitio.")); return; }
+        d.list.push({ id: "yt" + Date.now().toString(36), vid: x.vid, title: x.title, hidden: false, at: Date.now() });
+      }
+      ytSave(d); var where = x.place;
+      ytDraft = { url: "", vid: "", title: "", place: "section", status: "" }; render();
+      toast(where === "main" ? L("Done. Your main video now plays from YouTube.", "Listo. Tu video principal ahora es de YouTube.") : L("Done. The video is on your website.", "Listo. El video ya está en tu sitio."));
+    },
+    ytMainOff: function () { var d = ytData(); d.main = null; ytSave(d); render(); toast(L("Back to your uploaded video", "De vuelta a tu video subido")); },
+    ytMove: function (el) { var d = ytData(), i = d.list.findIndex(function (v) { return v.id === el.dataset.id; }), j = i + Number(el.dataset.dir); if (i < 0 || j < 0 || j >= d.list.length) return; var t = d.list[i]; d.list[i] = d.list[j]; d.list[j] = t; ytSave(d); render(); },
+    ytHide: function (el) { var d = ytData(); d.list.forEach(function (v) { if (v.id === el.dataset.id) v.hidden = !v.hidden; }); ytSave(d); render(); },
+    ytDel: function (el) {
+      var d = ytData(), v = d.list.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!v) return;
+      if (!confirm(L("Remove this video from your website? It stays on YouTube.", "¿Quitar este video de tu sitio? Se queda en YouTube."))) return;
+      d.list = d.list.filter(function (x) { return x.id !== v.id; }); ytSave(d); render(); toast(L("Removed", "Quitado"));
+    },
     slotReset: function (el) {
       var id = el.dataset.slot;
       Promise.all(ups.filter(function (u) { return u.slot === id; }).map(function (u) { return MS.del(u.id); })).then(function () { MS.ping(); return loadUps(); })
@@ -575,7 +668,7 @@
     restoreAllGo: function () {
       if (!confirmTyped("raIn", ["RESTORE", "RESTAURAR"])) { $("#raIn").focus(); toast(L("Type RESTORE to confirm", "Escribe RESTAURAR para confirmar")); return; }
       ensureBaseline(); pushVersion({}, { type: "reset" });
-      try { localStorage.removeItem("pressa-store"); localStorage.removeItem("pressa-biz"); localStorage.removeItem("pressa-media-meta"); localStorage.removeItem("pressa-style"); } catch (e) {}
+      try { localStorage.removeItem("pressa-store"); localStorage.removeItem("pressa-biz"); localStorage.removeItem("pressa-media-meta"); localStorage.removeItem("pressa-style"); localStorage.removeItem("pressa-youtube"); } catch (e) {}
       var p = MS ? Promise.all(ups.map(function (u) { return MS.del(u.id); })) : Promise.resolve();
       p.then(function () { if (MS) MS.ping(); return loadUps(); }).then(function () { S_siteDraft = {}; closeModal(); render(); toast(L("Done. Your website looks exactly like the original again.", "Listo. Tu sitio se ve exactamente como el original otra vez.")); });
     },
