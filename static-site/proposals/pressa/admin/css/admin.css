@@ -599,3 +599,39 @@ textarea.se-in{overflow:hidden;resize:none}
 .look-acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .look-acts .btn{flex:1;justify-content:center}
 @media(max-width:600px){.look-thumb{aspect-ratio:16/11}}
+
+/* ===== YouTube videos card ===== */
+#ytCard .card-h h3{display:flex;align-items:center;gap:8px}
+#ytCard .card-h h3 .ic{color:var(--accent);width:22px;height:22px}
+#ytCard .form{display:grid;gap:12px}
+.yt-in{display:flex;gap:8px}
+.yt-in input{flex:1;min-width:0}
+.yt-prev{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm,10px)}
+.yt-prev img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#141414}
+.yt-prev b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.yt-prev small{display:flex;align-items:center;gap:4px;font-size:13px;margin-top:3px}
+.yt-prev small .ic{width:15px;height:15px}
+.yt-prev .good{color:var(--ok)}
+.yt-prev .bad{color:var(--err)}
+.yt-err{margin:0;font-size:13px;color:var(--err)}
+.yt-main-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;border-radius:var(--radius-sm,10px);background:var(--accent-soft)}
+.yt-main-row img,.yt-row img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none;background:#141414}
+.yt-main-row > div{flex:1;min-width:0}
+.yt-main-row b{display:block;font-size:14px}
+.yt-main-row small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt-lh{margin:18px 0 4px}
+.yt-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.yt-row.off img,.yt-row.off .yt-name{opacity:.5}
+.yt-name{flex:1;min-width:0;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px 8px;background:transparent;color:inherit}
+.yt-name:hover,.yt-name:focus{border-color:var(--line);background:var(--surface-card)}
+.yt-acts{display:flex;gap:4px;flex:none}
+.yt-acts .btn[disabled]{opacity:.35}
+@media (max-width:640px){
+  .yt-row{flex-wrap:wrap}
+  .yt-row .yt-name{flex:1 1 calc(100% - 100px)}
+  .yt-acts{width:100%;justify-content:flex-end}
+  .yt-main-row{flex-wrap:wrap}
+  .yt-main-row .btn{width:100%;justify-content:center}
+  .yt-prev img{width:96px}
+}
+.yt-arr{display:inline-flex}.yt-arr.up .ic{transform:rotate(180deg)}
