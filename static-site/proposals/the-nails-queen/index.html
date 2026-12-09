@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<!-- © 2026 Finesse Media LLC. Design proposal for The Nails Queen. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Nails Queen | Website design options by Finesse Media</title>
+
+<meta name="description" content="Ten website looks and six color palettes for The Nails Queen, designed by Finesse Media.">
+<meta name="theme-color" content="#FFB6C7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="look-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-look="1">
+
+<!-- ============ DESIGN PICKER (proposal only) ============ -->
+<div class="picker" id="picker" role="region" aria-label="Design picker">
+  <div class="picker-in">
+    <div class="pk-title">
+      <strong>Website options for The Nails Queen</strong>
+      <span>Prepared by <a href="https://finessemedia.pro" target="_blank" rel="noopener">Finesse Media LLC</a> <button type="button" class="pk-info" id="welcomeOpen">About this preview</button></span>
+    </div>
+    <div class="pk-look">
+      <button class="pk-arrow" id="lookPrev" aria-label="Previous look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <label class="sr" for="lookSelect">Choose a look</label>
+      <select id="lookSelect"></select>
+      <button class="pk-arrow" id="lookNext" aria-label="Next look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="pk-pal" role="radiogroup" aria-label="Color palette" id="palGroup"></div>
+    <div class="pk-cta">
+      <a id="wantWa" class="pk-want" target="_blank" rel="noopener">I want this one</a>
+      <a id="wantSms" class="pk-sms">or send a text</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SITE ============ -->
+<header class="site-head" id="siteHead">
+  <div class="wrap head-in">
+    <a href="#top" class="brand" aria-label="The Nails Queen home">
+      <span>The Nails Queen</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#academy">Academy</a>
+      <a href="#about">About</a>
+      <a href="#track">Track order</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="cartOpen" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-back" aria-hidden="true">Queen</div>
+    <div class="hero-blob" aria-hidden="true"></div>
+    <figure class="hero-media">
+      <img data-img="hero" alt="Hybrid nail art by Camila Rojas" onerror="this.parentNode.classList.add('noimg')">
+      <button type="button" class="play" data-video="j8lD_vAXJyA" data-title="How to: Polygel nails" aria-label="Play Camila's polygel nails video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    </figure>
+    <div class="hero-copy">
+      <h1 id="heroH1">Your skill already has value.</h1>
+      <p id="heroSub">Education, pro products and strategy from Camila Rojas to turn your nail talent into a business that grows.</p>
+      <span class="hero-sign" aria-label="With love, Camila Rojas">with love, Camila Rojas</span>
+      <a class="btn" id="heroCta" href="#shop">Shop the collection</a>
+    </div>
+    <figure class="hero-product">
+      <img id="heroProd" data-img="camila" alt="Magic Manicure cuticle and skin refining drops" onerror="this.parentNode.classList.add('noimg')">
+    </figure>
+    <div class="hero-trio">
+      <figure><img data-img="strategy" alt="Modern Nail Strategy with Camila Rojas" onerror="this.parentNode.classList.add('noimg')"></figure>
+      <figure><img data-img="camila" alt="Camila Rojas, founder of The Nails Queen" onerror="this.parentNode.classList.add('noimg')"></figure>
+      <figure><img data-img="magic" alt="Magic Manicure drops" onerror="this.parentNode.classList.add('noimg')"></figure>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="sec statement bg">
+    <div class="wrap narrow">
+      <h2>Skill opens the door. Vision shows you the way.</h2>
+      <p>Your skill already has value. Positioned with strategy, it becomes a business asset that keeps growing. The Nails Queen gives nail professionals the education, products and systems to get there.</p>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="sec bg collections-sec" aria-label="Collections">
+    <div class="wrap collections">
+      <a href="#academy" class="coll"><img data-img="sig-academy" alt="Signature Academy: pro series masterclass"><span>Explore the academy</span></a>
+      <a href="#magic" class="coll"><img data-img="sig-products" alt="Signature Products: Magic Manicure"><span>Shop Magic Manicure</span></a>
+    </div>
+  </section>
+
+  <div class="divider to-surface" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- SHOP -->
+  <section class="sec surface" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Shop the Queen's essentials</h2>
+        <p>The pro formula and courses Camila uses and teaches every day.</p>
+      </div>
+      <div class="products" id="products"></div>
+      <div class="shop-alt">
+        <article class="feat">
+          <figure><img data-img="magic" alt="Magic Manicure cuticle and skin refining drops" loading="lazy"></figure>
+          <div class="feat-body">
+            <h3>Magic Manicure™</h3>
+            <p>Camila's best-selling cuticle and skin refining drops. Softens dead skin like butter for a clean contour in minutes.</p>
+            <div class="buy-row"><span class="price">$27.99</span><button class="btn" data-add="magic">Add to cart</button></div>
+          </div>
+        </article>
+        <div class="shop-rows">
+          <div class="srow">
+            <div class="srow-txt"><h3>Hybrid Nails Artistry</h3><p>Online pro masterclass: 5 hours of content, coaching and a certificate.</p></div>
+            <div class="lang" role="group" aria-label="Course language">
+              <button type="button" aria-pressed="true" data-lang-pick="hybrid-en">English</button><span class="vr" aria-hidden="true"></span><button type="button" aria-pressed="false" data-lang-pick="hybrid-es">Español</button>
+            </div>
+            <div class="srow-buy"><span class="price">$80.00</span><button class="btn" id="hybridAdd" data-add="hybrid-en">Add to cart</button></div>
+          </div>
+          <div class="srow">
+            <div class="srow-txt"><h3>Modern Nail Strategy</h3><p>Pricing, branding and mindset to grow your nail business beyond the table.</p></div>
+            <div class="srow-buy"><span class="price">$97.00</span><button class="btn" data-add="strategy">Add to cart</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider to-bg" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- ACADEMY -->
+  <section class="sec bg" id="academy">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Learn from 15 years at the nail table</h2>
+        <p>Online masterclasses you can take at your own pace, in English or Spanish.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="Course language">
+        <button role="tab" aria-selected="true" data-lang="en">English</button>
+        <button role="tab" aria-selected="false" data-lang="es">Español</button>
+      </div>
+      <div class="academy">
+        <article class="course" id="courseCard">
+          <figure><img id="courseImg" data-img="en1" alt="" onerror="this.parentNode.classList.add('noimg')"></figure>
+          <div class="course-body">
+            <h3 id="courseTitle">Hybrid Nails Artistry</h3>
+            <p id="courseText">Hybrid nails blend the strength of polygel with the flexibility of builder gel. Refine your skills, attract higher-paying clients and earn more with less time filing.</p>
+            <ul class="ticks" id="courseList">
+              <li>5 hours of in-depth content</li>
+              <li>Theory, safety and hands-on practice</li>
+              <li>Hybrid extensions and filing technique</li>
+              <li>Coaching plus a certificate of participation</li>
+              <li>Full class access and 10% off the website</li>
+            </ul>
+            <div class="buy-row">
+              <span class="price">$80.00</span>
+              <button class="btn" id="courseBuy" data-id="hybrid-en">Enroll now</button>
+            </div>
+          </div>
+        </article>
+        <article class="strategy">
+          <figure><img data-img="strategy" alt="Modern Nail Strategy program" onerror="this.parentNode.classList.add('noimg')"></figure>
+          <h3>Modern Nail Strategy</h3>
+          <p>The easiest online method for nail professionals to grow at and beyond the table. Start with the Pro Success Blueprint: nail theory, health, safety and the standards that make clients see you as a true professional.</p>
+          <div class="buy-row">
+            <span class="price">$97.00</span>
+            <button class="btn btn-ghost" data-add="strategy">Add to cart</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GALLERY -->
+  <section class="sec bg gallery-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Inside the academy</h2><p>A closer look at the hybrid nails masterclasses and the results Magic Manicure delivers.</p></div>
+      <div class="gallery">
+        <figure class="g1"><img data-img="results" alt="Magic Manicure before and after" loading="lazy"></figure>
+        <figure class="g2"><img data-img="en2" alt="Hybrid nails masterclass" loading="lazy"></figure>
+        <figure class="g3"><img data-img="es2" alt="Arte de uñas híbridas" loading="lazy"></figure>
+        <figure class="g4"><img data-img="en3" alt="Hybrid nail art detail" loading="lazy"></figure>
+        <figure class="g5"><img data-img="es3" alt="Masterclass en español" loading="lazy"></figure>
+        <figure class="g6"><img data-img="drops" alt="Magic Manicure drops in use" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider to-surface" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- MAGIC MANICURE -->
+  <section class="sec surface magic">
+    <div class="wrap magic-in">
+      <div class="magic-gal">
+        <figure class="magic-img"><img id="magicMain" data-img="magic" alt="Magic Manicure bottle" onerror="this.parentNode.classList.add('noimg')"></figure>
+        <div class="thumbs" role="group" aria-label="Product photos">
+          <button aria-pressed="true" data-show="magic" aria-label="Product photo"><img data-img="magic" alt=""></button>
+          <button aria-pressed="false" data-show="drops" aria-label="Drops photo"><img data-img="drops" alt=""></button>
+          <button aria-pressed="false" data-show="results" aria-label="Before and after results"><img data-img="results" alt=""></button>
+        </div>
+      </div>
+      <div class="magic-copy">
+        <h2>Perfect manicures start with Magic Manicure™</h2>
+        <p>Camila's professional cuticle and skin refining drops melt dead skin and soften cuticles like butter, so you get a smooth, clean contour in less time.</p>
+        <ul class="ticks">
+          <li>Removes dead skin efficiently</li>
+          <li>Helps you achieve flawless cuticles</li>
+          <li>Speeds up your manicure services</li>
+          <li>Creates a smoother nail contour</li>
+          <li>pH-balanced, with a precision dropper</li>
+        </ul>
+        <div class="buy-row">
+          <span class="price">$27.99</span>
+          <div class="qty" aria-label="Quantity">
+            <button type="button" id="qMinus" aria-label="Decrease quantity">-</button>
+            <output id="qVal">1</output>
+            <button type="button" id="qPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn" id="magicAdd">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider to-bg" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- REVIEWS -->
+  <section class="sec bg">
+    <div class="wrap">
+      <div class="sec-head"><h2>Loved by nail pros and brides</h2></div>
+      <div class="reviews">
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars"></div>
+          <h3>Amazing Product</h3>
+          <p>These acrylic powders are absolutely fantastic! With exceptional durability, a beautiful range of neutral colors, and an easy to work with product, they deliver amazing results. Highly recommend!</p>
+          <cite>Kathleen Munoz</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars"></div>
+          <h3>Perfection!</h3>
+          <p>Her products and her excellent work speaks volume. I wish I still can have her as my nail artist. I suggest all brides use her collection or anyone else interested. You cant go wrong with any of her products.</p>
+          <cite>Adrienne Comacho</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars"></div>
+          <h3>Best Products</h3>
+          <p>Have been going to Camila for over 5 years. Her new product line is amazing the color, consistency and doesn't cause any issues for people with sensitivity issues. I recommend the bridal collection 100%.</p>
+          <cite>Yaris Diaz</cite>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 out of 5 stars"></div>
+          <h3>Great product!</h3>
+          <p>It doesn't seem like much but this product is a game changer. It make you cuticle work a breeze. Thank you for sharing your product,well appreciated!</p>
+          <cite>Shelly Miller, Magic Manicure</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="sec bg videos-sec" id="videos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Watch Camila work</h2>
+        <p>Free tutorials from her YouTube channels, with over 257,000 subscribers learning along.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="Video language" id="vidSeg">
+        <button role="tab" aria-selected="true" data-vlang="en">English</button>
+        <button role="tab" aria-selected="false" data-vlang="es">Español</button>
+      </div>
+      <div class="videos" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <div class="divider to-surface" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- ABOUT -->
+  <section class="sec surface" id="about">
+    <div class="wrap about-in">
+      <figure class="about-img"><img data-img="desk" alt="Camila Rojas, founder of The Nails Queen" onerror="this.parentNode.classList.add('noimg')"></figure>
+      <div>
+        <h2>Meet Camila Rojas</h2>
+        <p>Camila is a nail artist, educator and the founder of The Nails Queen®. Over 15 years she grew a small home studio into a full education and product brand based in the Tampa and Orlando area.</p>
+        <p>Her focus is simple: help nail professionals treat their craft as a real business, with clear branding, smart pricing and the confidence to think beyond the table.</p>
+        <img class="signature" data-img="signage" alt="With love by Camila Rojas">
+        <div class="socials">
+          <a href="https://www.instagram.com/thenailsqueen/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></a>
+          <a href="https://www.facebook.com/Th3NailsQueen" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="https://www.youtube.com/c/thenailsqueen" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" class="fill"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider to-bg" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- TRACK -->
+  <section class="sec bg" id="track">
+    <div class="wrap narrow">
+      <div class="sec-head"><h2>Track your order</h2><p>Enter your order number and the email you used at checkout.</p></div>
+      <form class="track-form" id="trackForm" novalidate>
+        <label>Order number<input id="tOrder" inputmode="numeric" placeholder="#1042" autocomplete="off"></label>
+        <label>Email<input id="tEmail" type="email" placeholder="you@email.com" autocomplete="email"></label>
+        <button class="btn" type="submit">Track order</button>
+        <p class="form-err" id="trackErr" role="alert"></p>
+      </form>
+      <ol class="timeline" id="timeline" hidden></ol>
+    </div>
+  </section>
+
+  <div class="divider to-surface" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- FAQ -->
+  <section class="sec surface" id="faq">
+    <div class="wrap narrow">
+      <div class="sec-head"><h2>Questions, answered</h2></div>
+      <div class="faq">
+        <details><summary>Who is Camila Rojas?</summary><p>Camila is a nail artist, educator and the founder and CEO of The Nails Queen®. With 15 years in the industry, she grew her brand from a small home studio into a professional education and product business in the Tampa and Orlando area.</p></details>
+        <details><summary>What is Magic Manicure™?</summary><p>It's The Nails Queen's flagship professional cuticle and skin refining formula. It melts dead skin and softens cuticles like butter, which makes it ideal for nail biters and clients with thick or rough tissue.</p></details>
+        <details><summary>How do I enroll in a masterclass?</summary><p>Choose the English or Spanish course above, add it to your cart and check out. You can also comment VISION on Camila's Instagram or TikTok for business education info, or MANICURE for product links.</p></details>
+        <details><summary>What business tips does Camila teach?</summary><p>Mindset and strategy matter as much as technique. Camila teaches brand clarity, strategic pricing and how to build a long-term, stable career instead of just keeping a full schedule.</p></details>
+        <details><summary>How long does shipping take?</summary><p>Orders are delivered in about 3 business days. Once your order ships, you'll get an email with the carrier and tracking number. Busy periods, like sales, can add a little time.</p></details>
+        <details><summary>What is the return policy?</summary><p>You have 7 days after your item arrives to request a return. Items need to be unused and in their original packaging, with proof of purchase. Sale items and gift cards can't be returned. Email thenailsqueen@hotmail.com to start a return.</p></details>
+        <details><summary>How can I track my order?</summary><p>Use the order tracker on this page with your order number and email, or message Camila on WhatsApp and she'll check for you.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider to-bg" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+
+  <!-- CONTACT -->
+  <section class="sec bg" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Questions about an order, a course or wholesale? Send a message and Camila's team will get back to you, usually within a few minutes on WhatsApp.</p>
+        <div class="contact-links">
+          <a class="btn" data-wa="Hi Camila! I have a question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Chat on WhatsApp</a>
+          <a class="btn btn-ghost" data-sms="Hi Camila! I have a question."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Send a text</a>
+        </div>
+        <p class="email-line"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:thenailsqueen@hotmail.com">thenailsqueen@hotmail.com</a></p>
+      </div>
+      <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <label>Name<input name="name" id="cName" autocomplete="name"></label>
+        <label>Email<input name="email" id="cEmail" type="email" autocomplete="email"></label>
+        <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Topic
+          <select name="topic">
+            <option>An order</option>
+            <option>Magic Manicure</option>
+            <option>Masterclasses</option>
+            <option>Wholesale or salon pricing</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="full">Message<textarea name="message" id="cMsg" rows="4"></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-err" id="contactErr" role="alert"></p>
+        <p class="form-ok" id="contactOk" role="status" hidden>Thank you! Your message is on its way. Camila will reply soon.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="divider to-surface" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path/></svg></div>
+</main>
+
+<footer class="surface foot">
+  <div class="wrap">
+    <div class="news">
+      <h2>Join the movement beyond the nail table</h2>
+      <p>Modern education, perspective and strategy for nail professionals who want more than just clients.</p>
+      <form id="newsForm" class="news-form" novalidate>
+        <label class="sr" for="nEmail">Email</label>
+        <input id="nEmail" type="email" placeholder="Enter your email" autocomplete="email">
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="form-err" id="newsErr" role="alert"></p>
+      <p class="form-ok" id="newsOk" role="status" hidden>You're in! Watch your inbox for Camila's next tip.</p>
+    </div>
+    <div class="foot-row">
+      <span class="foot-brand">The Nails Queen®</span>
+      <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#academy">Academy</a><a href="#track">Track order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="foot-row small">
+      <nav aria-label="Policies" class="pol-links"><button data-pol="shipping">Shipping</button><button data-pol="refunds">Refunds</button><button data-pol="privacy">Privacy</button><button data-pol="terms">Terms</button></nav>
+    </div>
+    <div class="foot-row small">
+      <span>© 2026 The Nails Queen. All rights reserved.</span>
+      <a href="https://finessemedia.pro" target="_blank" rel="noopener">Crafted by Finesse Media</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><strong id="cartSub">$0.00</strong></div>
+    <button class="btn full" id="checkout">Check out</button>
+    <p class="note" id="checkoutNote" hidden>Preview only. On the live site this goes to secure checkout.</p>
+  </div>
+</aside>
+
+<!-- CHAT WIDGET -->
+<div class="chat" id="chat">
+  <div class="chat-panel" id="chatPanel" hidden>
+    <div class="chat-head">
+      <div class="avatar" aria-hidden="true">C</div>
+      <div><strong>Camila</strong><span>Usually replies in a few minutes</span></div>
+      <button class="icon-btn" id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="chat-body">
+      <p class="bubble">Hi! I'm Camila. What can I help you with today?</p>
+      <div class="quick" id="quick">
+        <button data-q="Hi Camila! I have a question about my order.">My order</button>
+        <button data-q="Hi Camila! I'd like to know more about Magic Manicure.">Magic Manicure</button>
+        <button data-q="Hi Camila! I'm interested in your masterclasses.">Masterclasses</button>
+        <button data-q="Hi Camila! I'd like info on wholesale pricing.">Wholesale</button>
+      </div>
+      <label class="sr" for="chatMsg">Your message</label>
+      <textarea id="chatMsg" rows="2" placeholder="Type your message"></textarea>
+    </div>
+    <div class="chat-foot">
+      <a class="btn full" id="chatWa" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <a class="chat-sms" id="chatSms">or send a text message</a>
+    </div>
+  </div>
+  <button class="chat-fab" id="chatFab" aria-label="Chat with Camila" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
+  </button>
+</div>
+
+<dialog class="modal" id="polModal" aria-labelledby="polTitle">
+  <div class="modal-head"><h2 id="polTitle">Policy</h2><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal-body" id="polBody"></div>
+</dialog>
+<dialog class="modal video-modal" id="vidModal" aria-label="Video player">
+  <div class="modal-head"><h2 id="vidTitle">Video</h2><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vid-frame" id="vidFrame"></div>
+</dialog>
+
+<dialog class="modal welcome" id="welcome" aria-labelledby="wTitle">
+  <div class="welcome-body">
+    <h2 id="wTitle">Hi Camila!</h2>
+    <p>It's Angel. I put together ten design ideas for thenailsqueen.com, all built with your own photos, products, reviews and brand colors.</p>
+    <h3>How to look around</h3>
+    <ol>
+      <li>Use the arrows at the top to switch between the 10 looks.</li>
+      <li>Tap the color dots to see each look in other soft palettes.</li>
+      <li>Scroll through each one. When a look feels like you, tap "I want this one."</li>
+    </ol>
+    <h3>Good to know</h3>
+    <p>This is a private preview, not live yet. The cart, order tracker and forms are just for show, so nothing gets charged or sent.</p>
+    <p>Once you have a favorite, let's hop on a quick call to talk next steps and pricing. We can line up your vCard right after.</p>
+    <p class="w-sign">Angel<br>Finesse Media LLC<br><a href="tel:+14079609004">(407) 960-9004</a><br><a href="mailto:angel@finessemedia.pro">angel@finessemedia.pro</a><br><a href="https://finessemedia.pro" target="_blank" rel="noopener">finessemedia.pro</a></p>
+    <button class="btn" id="welcomeGo" type="button" autofocus>Start looking</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
