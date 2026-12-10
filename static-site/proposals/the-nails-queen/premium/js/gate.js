@@ -8,7 +8,7 @@
   "use strict";
   var HOLD_MS = 5000, SHOW_RING_AFTER = 900;
   var PIN = "0534";                 /* preview only: last 4 of the business phone */
-  var ADMIN_URL = "admin/";
+  var SCRIPT = document.currentScript, ADMIN_URL = (SCRIPT && SCRIPT.getAttribute("data-admin")) || "admin/";
   var USERS = [{ id: "camila", name: "Camila" }, { id: "team", name: "Team" }];
   var MAX_TRIES = 5, LOCK_MS = 60000;
 
@@ -21,11 +21,13 @@
   function lang() { return document.documentElement.lang === "es" ? "es" : "en"; }
   function t(k) { return TX[lang()][k]; }
 
-  var logo = document.querySelector(".site-head .logo") || document.querySelector(".logo");
+  var logo = document.querySelector(".site-head .logo") || document.querySelector(".site-head .brand") || document.querySelector(".logo");
   if (!logo) return;
 
   /* ---------- hold ring ---------- */
-  var mark = logo.querySelector(".logo-mark") || logo;
+  var mark = logo.querySelector(".logo-mark") || logo.firstElementChild || logo;
+  var CROWN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 17l6 6 7-11 7 11 6-6-3 15H14z"/><path d="M14 35h20"/><circle cx="11" cy="15.5" r="2"/><circle cx="24" cy="10" r="2"/><circle cx="37" cy="15.5" r="2"/></svg>';
+  function markHtml() { var m = logo.querySelector(".logo-mark"); return m ? m.innerHTML.replace(/<span class="gate-ring[\s\S]*$/, "") : CROWN; }
   mark.style.position = "relative";
   var ring = document.createElement("span");
   ring.className = "gate-ring"; ring.setAttribute("aria-hidden", "true"); ring.setAttribute("data-pv", "");
@@ -114,7 +116,7 @@
     });
     ov.innerHTML =
       '<div class="gate-card">' +
-      '<div class="gate-logo">' + logo.querySelector(".logo-mark").innerHTML.replace(/<span class="gate-ring[\s\S]*$/, "") + '</div>' +
+      '<div class="gate-logo">' + markHtml() + '</div>' +
       '<h2>' + t("title") + '</h2><p class="gate-sub">' + t("enter") + '</p>' +
       '<div class="gate-dots' + (bad ? " shake" : "") + '" aria-live="polite" aria-label="' + entry.length + ' / 4">' + dots() + '</div>' +
       '<p class="gate-msg" role="status">' + (msg || "") + '</p>' +
@@ -122,7 +124,7 @@
       '<button type="button" class="gate-cancel" data-k="cancel">' + t("cancel") + '</button></div>';
   }
   function renderWho() {
-    ov.innerHTML = '<div class="gate-card"><div class="gate-logo">' + logo.querySelector(".logo-mark").innerHTML.replace(/<span class="gate-ring[\s\S]*$/, "") + '</div>' +
+    ov.innerHTML = '<div class="gate-card"><div class="gate-logo">' + markHtml() + '</div>' +
       '<h2>' + t("who") + '</h2><div class="gate-who">' +
       USERS.map(function (u) { return '<button type="button" class="gw" data-u="' + u.id + '"><span class="gw-av">' + u.name.charAt(0) + '</span>' + u.name + '</button>'; }).join("") +
       '</div><button type="button" class="gate-cancel" data-k="cancel">' + t("cancel") + '</button></div>';

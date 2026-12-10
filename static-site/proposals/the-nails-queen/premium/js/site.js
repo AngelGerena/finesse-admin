@@ -127,7 +127,9 @@ var saved = store.get("nq-luxe-pick");
 if (saved) { look = Math.min(LOOKS.length - 1, Math.max(0, saved.look | 0)); pal = Math.min(PALS.length - 1, Math.max(0, saved.pal | 0)); }
 var hm = /^#look-(\d+)$/.exec(location.hash); if (hm) look = Math.min(LOOKS.length - 1, Math.max(0, hm[1] - 1));
 var sel = $("#lookSelect");
-sel.innerHTML = LOOKS.map(function (l, i) { return '<option value="' + i + '">Look ' + (i + 1) + ": " + l.n + "</option>"; }).join("");
+var ORIG = ["Atelier", "Lacquer", "Vogue Blush", "Petal", "Masterclass", "Salon Script", "Color Block", "Gallery", "Almond Arch", "Silk"];
+sel.innerHTML = '<optgroup label="Original looks">' + ORIG.map(function (n, i) { return '<option value="o' + i + '">Look ' + (i + 1) + ": " + n + "</option>"; }).join("") + '</optgroup><optgroup label="Premium looks, with back office">' + LOOKS.map(function (l, i) { return '<option value="' + i + '">Look ' + (i + 11) + ": " + l.n + "</option>"; }).join("") + "</optgroup>";
+function goOrig(i) { location.href = "../#look-" + (i + 1); }
 $("#palGroup").innerHTML = PALS.map(function (p, i) {
   var bgc = i === 0 ? "conic-gradient(#F0C2CD 0 25%,#5B2C41 0 50%,#DCCDEB 0 75%,#B8924A 0)" : "linear-gradient(135deg," + p.brand + " 50%," + p.deep + " 50%)";
   return '<button type="button" role="radio" aria-checked="false" data-pal="' + i + '" title="' + esc(p.n) + '" aria-label="' + esc(p.n) + '" style="background:' + bgc + '"></button>';
@@ -155,13 +157,13 @@ function applyPal(quiet) {
   if (!quiet) { updateWant(); save(); }
 }
 function updateWant() {
-  var m = "Hi Angel! This is Camila from The Nails Queen. I want premium Look " + (look + 1) + " (" + LOOKS[look].n + ")" + (pal ? " with the " + PALS[pal].n + " colors" : "") + ".";
+  var m = "Hi Angel! This is Camila from The Nails Queen. I want Look " + (look + 11) + " (" + LOOKS[look].n + ", premium set)" + (pal ? " with the " + PALS[pal].n + " colors" : "") + ".";
   $("#wantWa").href = wa(ANGEL, m); $("#wantSms").href = sms(ANGEL, m);
 }
 function save() { store.set("nq-luxe-pick", { look: look, pal: pal }); }
-sel.addEventListener("change", function () { look = +sel.value; applyLook(); });
-$("#lookPrev").addEventListener("click", function () { look = (look + LOOKS.length - 1) % LOOKS.length; applyLook(); });
-$("#lookNext").addEventListener("click", function () { look = (look + 1) % LOOKS.length; applyLook(); });
+sel.addEventListener("change", function () { if (sel.value.charAt(0) === "o") { goOrig(+sel.value.slice(1)); return; } look = +sel.value; applyLook(); });
+$("#lookPrev").addEventListener("click", function () { if (look === 0) { goOrig(ORIG.length - 1); return; } look--; applyLook(); });
+$("#lookNext").addEventListener("click", function () { if (look === LOOKS.length - 1) { goOrig(0); return; } look++; applyLook(); });
 $("#palGroup").addEventListener("click", function (e) { var b = e.target.closest("[data-pal]"); if (!b) return; pal = +b.getAttribute("data-pal"); applyPal(); });
 var ph = function () { document.documentElement.style.setProperty("--picker-h", $("#picker").offsetHeight + "px"); };
 if (window.ResizeObserver) new ResizeObserver(ph).observe($("#picker")); ph();
