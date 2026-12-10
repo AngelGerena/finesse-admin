@@ -572,3 +572,5 @@ body[data-look="8"][data-hero="layered"] .hero-back{align-items:flex-start;left:
 body[data-look="8"][data-hero="layered"] .hero-portrait{border-radius:var(--img-r)}
 body[data-hero="layered"] .hero-back{opacity:.9}
 @media (max-width:600px){.gate-hint{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:12px}.gh-arrow{transform:rotate(-45deg)}}
+
+#wTitle:focus{outline:none}

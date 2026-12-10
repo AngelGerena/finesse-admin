@@ -674,3 +674,5 @@ body.gate-holding .gate-hint{opacity:0}
 @media (max-width:600px){.gate-hint{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:12px}.gh-arrow{transform:rotate(-45deg)}}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 #contactOk .contact-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+
+#wTitle:focus{outline:none}
