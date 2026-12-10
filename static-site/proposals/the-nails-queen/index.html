@@ -73,8 +73,8 @@
       <button type="button" class="play" data-video="j8lD_vAXJyA" data-title="How to: Polygel nails" aria-label="Play Camila's polygel nails video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </figure>
     <div class="hero-copy">
-      <h1 id="heroH1">Your skill already has value.</h1>
-      <p id="heroSub">Education, pro products and strategy from Camila Rojas to turn your nail talent into a business that grows.</p>
+      <h1 id="heroH1" data-edit="h1">Your skill already has value.</h1>
+      <p id="heroSub" data-edit="sub">Education, pro products and strategy from Camila Rojas to turn your nail talent into a business that grows.</p>
       <span class="hero-sign" aria-label="With love, Camila Rojas">with love, Camila Rojas</span>
       <a class="btn" id="heroCta" href="#shop">Shop the collection</a>
     </div>
@@ -242,7 +242,7 @@
   <!-- REVIEWS -->
   <section class="sec bg">
     <div class="wrap">
-      <div class="sec-head"><h2>Loved by nail pros and brides</h2></div>
+      <div class="sec-head"><h2 data-edit="revH">Loved by nail pros and brides</h2></div>
       <div class="reviews">
         <blockquote>
           <div class="stars" aria-label="5 out of 5 stars"></div>
@@ -276,7 +276,7 @@
   <section class="sec bg videos-sec" id="videos">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Watch Camila work</h2>
+        <h2 data-edit="vidH">Watch Camila work</h2>
         <p>Free tutorials from her YouTube channels, with over 257,000 subscribers learning along.</p>
       </div>
       <div class="seg" role="tablist" aria-label="Video language" id="vidSeg">
@@ -294,9 +294,9 @@
     <div class="wrap about-in">
       <figure class="about-img"><img data-img="desk" alt="Camila Rojas, founder of The Nails Queen" onerror="this.parentNode.classList.add('noimg')"></figure>
       <div>
-        <h2>Meet Camila Rojas</h2>
-        <p>Camila is a nail artist, educator and the founder of The Nails Queen®. Over 15 years she grew a small home studio into a full education and product brand based in the Tampa and Orlando area.</p>
-        <p>Her focus is simple: help nail professionals treat their craft as a real business, with clear branding, smart pricing and the confidence to think beyond the table.</p>
+        <h2 data-edit="aboutH">Meet Camila Rojas</h2>
+        <p data-edit="aboutP1">Camila is a nail artist, educator and the founder of The Nails Queen®. Over 15 years she grew a small home studio into a full education and product brand based in the Tampa and Orlando area.</p>
+        <p data-edit="aboutP2">Her focus is simple: help nail professionals treat their craft as a real business, with clear branding, smart pricing and the confidence to think beyond the table.</p>
         <img class="signature" data-img="signage" alt="With love by Camila Rojas">
         <div class="socials">
           <a href="https://www.instagram.com/thenailsqueen/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></a>
@@ -312,7 +312,7 @@
   <!-- TRACK -->
   <section class="sec bg" id="track">
     <div class="wrap narrow">
-      <div class="sec-head"><h2>Track your order</h2><p>Enter your order number and the email you used at checkout.</p></div>
+      <div class="sec-head"><h2 data-edit="trackH">Track your order</h2><p data-edit="trackP">Enter your order number and email. Your live tracking opens on thenailsqueen.com.</p></div>
       <form class="track-form" id="trackForm" novalidate>
         <label>Order number<input id="tOrder" inputmode="numeric" placeholder="#1042" autocomplete="off"></label>
         <label>Email<input id="tEmail" type="email" placeholder="you@email.com" autocomplete="email"></label>
@@ -328,7 +328,7 @@
   <!-- FAQ -->
   <section class="sec surface" id="faq">
     <div class="wrap narrow">
-      <div class="sec-head"><h2>Questions, answered</h2></div>
+      <div class="sec-head"><h2 data-edit="faqH">Questions, answered</h2></div>
       <div class="faq">
         <details><summary>Who is Camila Rojas?</summary><p>Camila is a nail artist, educator and the founder and CEO of The Nails Queen®. With 15 years in the industry, she grew her brand from a small home studio into a professional education and product business in the Tampa and Orlando area.</p></details>
         <details><summary>What is Magic Manicure™?</summary><p>It's The Nails Queen's flagship professional cuticle and skin refining formula. It melts dead skin and softens cuticles like butter, which makes it ideal for nail biters and clients with thick or rough tissue.</p></details>
@@ -347,8 +347,8 @@
   <section class="sec bg" id="contact">
     <div class="wrap contact-in">
       <div>
-        <h2>Let's talk</h2>
-        <p>Questions about an order, a course or wholesale? Send a message and Camila's team will get back to you, usually within a few minutes on WhatsApp.</p>
+        <h2 data-edit="contactH">Let's talk</h2>
+        <p data-edit="contactP">Questions about an order, a course or wholesale? Send a message and Camila's team will get back to you, usually within a few minutes on WhatsApp.</p>
         <div class="contact-links">
           <a class="btn" data-wa="Hi Camila! I have a question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Chat on WhatsApp</a>
           <a class="btn btn-ghost" data-sms="Hi Camila! I have a question."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Send a text</a>
@@ -370,9 +370,13 @@
           </select>
         </label>
         <label class="full">Message<textarea name="message" id="cMsg" rows="4"></textarea></label>
+        <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
         <button class="btn" type="submit">Send message</button>
         <p class="form-err" id="contactErr" role="alert"></p>
-        <p class="form-ok" id="contactOk" role="status" hidden>Thank you! Your message is on its way. Camila will reply soon.</p>
+        <div class="form-ok" id="contactOk" role="status" hidden>
+          <p>Thank you! Your message is on its way to Camila.</p>
+          <div class="contact-links"><a class="btn" id="okMail" href="mailto:thenailsqueen@hotmail.com">Also send by email</a><a class="btn btn-ghost" id="okWa" href="https://wa.me/18135310534" target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>
       </form>
     </div>
   </section>
@@ -383,13 +387,17 @@
 <footer class="surface foot">
   <div class="wrap">
     <div class="news">
-      <h2>Join the movement beyond the nail table</h2>
-      <p>Modern education, perspective and strategy for nail professionals who want more than just clients.</p>
-      <form id="newsForm" class="news-form" novalidate>
+      <h2 data-edit="newsH">Join the movement beyond the nail table</h2>
+      <p data-edit="newsP">Modern education, perspective and strategy for nail professionals who want more than just clients.</p>
+      <form id="newsForm" class="news-form" action="https://thenailsqueen.com/contact#contact_form" method="post" target="nqSink" novalidate>
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="contact[tags]" value="newsletter">
         <label class="sr" for="nEmail">Email</label>
-        <input id="nEmail" type="email" placeholder="Enter your email" autocomplete="email">
+        <input id="nEmail" name="contact[email]" type="email" placeholder="Enter your email" autocomplete="email">
         <button class="btn" type="submit">Subscribe</button>
       </form>
+      <iframe name="nqSink" title="Newsletter sign-up" hidden></iframe>
       <p class="form-err" id="newsErr" role="alert"></p>
       <p class="form-ok" id="newsOk" role="status" hidden>You're in! Watch your inbox for Camila's next tip.</p>
     </div>
@@ -417,8 +425,8 @@
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="sub"><span>Subtotal</span><strong id="cartSub">$0.00</strong></div>
-    <button class="btn full" id="checkout">Check out</button>
-    <p class="note" id="checkoutNote" hidden>Preview only. On the live site this goes to secure checkout.</p>
+    <a class="btn full" id="checkout" href="https://thenailsqueen.com/cart" target="_blank" rel="noopener">Check out securely</a>
+    <p class="note">You'll finish on thenailsqueen.com, Camila's secure Shopify checkout.</p>
   </div>
 </aside>
 
@@ -472,8 +480,8 @@
       <li>Scroll through each one. When a look feels like you, tap "I want this one."</li>
     </ol>
     <h3>Good to know</h3>
-    <p>This is a private preview, not live yet. Take your time, there's no rush.</p>
-    <p>You also get your own back office to run the site: tap Back office at the top to try it, PIN 0534.</p>
+    <p>This is a private preview, not live yet, so take your time. Every look already works with your live store: Add to cart and Check out go to your real cart, Strategy goes to Hotmart, and Track order opens your real tracking page.</p>
+    <p>You also get your own back office to run the site. Press and hold "The Nails Queen" at the top for 5 seconds and use PIN 0534, or tap Back office in the menu.</p>
     <p>Once you have a favorite, let's hop on a quick call to talk next steps and pricing. We can line up your vCard right after.</p>
     <p class="w-sign">Angel<br>Finesse Media LLC<br><a href="tel:+14079609004">(407) 960-9004</a><br><a href="mailto:angel@finessemedia.pro">angel@finessemedia.pro</a><br><a href="https://finessemedia.pro" target="_blank" rel="noopener">finessemedia.pro</a></p>
     <button class="btn" id="welcomeGo" type="button" autofocus>Start looking</button>
@@ -482,6 +490,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="premium/js/site-fields.js"></script>
 <script src="js/site.js"></script>
+<script src="premium/js/live.js"></script>
+<script src="premium/js/gate.js" data-admin="premium/admin/"></script>
 </body>
 </html>

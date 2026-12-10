@@ -55,6 +55,9 @@ const DIV = {
   silk:"M0,80 L0,52 C300,12 600,70 900,34 C1110,10 1300,22 1440,40 L1440,80 Z"
 };
 
+const STORE = "https://thenailsqueen.com";
+const HOTMART = "https://go.hotmart.com/Q101616387W?dp=1";
+const VARIANT = {magic:"47006114152602", "hybrid-en":"45219543842970", "hybrid-es":"45234516754586"};
 const PRODUCTS = [
   {id:"magic", name:"Magic Manicure™", price:27.99, img:"magic", txt:"Cuticle and skin refining drops that soften dead skin like butter."},
   {id:"hybrid-en", name:"Hybrid Nails Artistry", price:80, img:"en1", txt:"Online pro masterclass in English, step by step."},
@@ -96,6 +99,7 @@ const hashLook = /^#look-(\d+)$/.exec(location.hash); if (hashLook) look = Math.
 
 const sel = $("#lookSelect");
 const PREMIUM = ["Maison","Porcelain","Rose Foil","Velvet Rouge","Couture Script","Atelier Line","Pearl","Lilac Luxe","Ballet Almond","Signature Gold"];
+window.JA_GALLERY = []; window.JA_setGallery = function () {};
 sel.innerHTML = `<optgroup label="Original looks">` + LOOKS.map((l,i) => `<option value="${i}">Look ${i+1}: ${l.n}</option>`).join("") + `</optgroup><optgroup label="Premium looks, with back office">` + PREMIUM.map((n,i) => `<option value="p${i}">Look ${i+11}: ${n}</option>`).join("") + `</optgroup>`;
 const goPremium = i => { location.href = "premium/?nowelcome#look-" + (i+1); };
 $("#palGroup").innerHTML = PALS.map((p,i) => `<button role="radio" aria-checked="false" data-pal="${i}" title="${p.n}" aria-label="${p.n}" style="background:linear-gradient(135deg,${p.primary} 50%,${p.accent} 50%)"></button>`).join("") + `<span class="pal-name" id="palName"></span>`;
@@ -112,6 +116,8 @@ function applyLook(){
   const hb = $(".hero-back"); hb.textContent = "";
   (L.back || "Queen").split("\n").forEach((w,k) => { const s = document.createElement("span"); s.className = "hb" + (k+1); s.textContent = w; hb.appendChild(s); });
   $("#heroH1").textContent = L.h; $("#heroSub").textContent = L.s;
+  $("#heroH1").removeAttribute("data-live"); $("#heroSub").removeAttribute("data-live");
+  if (window.JA_LIVE) window.JA_LIVE.apply();
   const c = $("#heroCta"); c.textContent = L.c; c.href = L.a;
   $$(".divider path").forEach(p => p.setAttribute("d", DIV[L.d]));
   updateWant(); save();
@@ -161,9 +167,9 @@ let tt; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList
 
 /* ---------- cart ---------- */
 let cart = store.get("nq-cart") || {};
-function addToCart(id, q=1){ if (!byId(id)) return; cart[id] = (cart[id]||0) + q; renderCart(); toast(byId(id).name + " added to your cart"); }
+function addToCart(id, q=1){ if (id === "strategy") { window.open(HOTMART, "_blank", "noopener"); return; } if (!byId(id)) return; cart[id] = (cart[id]||0) + q; renderCart(); toast(byId(id).name + " added to your cart"); }
 function renderCart(){
-  Object.keys(cart).forEach(k => { if (!byId(k) || cart[k] < 1) delete cart[k]; });
+  Object.keys(cart).forEach(k => { if (!byId(k) || !VARIANT[k] || cart[k] < 1) delete cart[k]; });
   store.set("nq-cart", cart);
   const ids = Object.keys(cart), count = ids.reduce((a,k) => a + cart[k], 0);
   $("#cartCount").textContent = count;
@@ -177,6 +183,8 @@ function renderCart(){
     </div>`; }).join("") : `<p class="empty">Your cart is empty. Magic Manicure is a great place to start.</p>`;
   loadImgs($("#cartItems"));
   $("#cartSub").textContent = money(ids.reduce((a,k) => a + byId(k).price*cart[k], 0));
+  const parts = ids.filter(k => VARIANT[k]).map(k => VARIANT[k] + ":" + cart[k]);
+  $("#checkout").href = parts.length ? STORE + "/cart/" + parts.join(",") : STORE + "/cart";
 }
 function openCart(o){ $("#cart").classList.toggle("open", o); $("#cart").setAttribute("aria-hidden", String(!o)); $("#scrim").hidden = !o; if (o) $("#cartClose").focus(); }
 document.addEventListener("click", e => {
@@ -188,7 +196,6 @@ $("#cartOpen").addEventListener("click", () => openCart(true));
 $("#cartClose").addEventListener("click", () => openCart(false));
 $("#scrim").addEventListener("click", () => openCart(false));
 document.addEventListener("keydown", e => { if (e.key === "Escape") { openCart(false); setChat(false); } });
-$("#checkout").addEventListener("click", () => { $("#checkoutNote").hidden = false; });
 renderCart();
 
 /* ---------- academy toggle ---------- */
@@ -225,19 +232,8 @@ $("#trackForm").addEventListener("submit", e => {
   const o = $("#tOrder").value.replace(/[^0-9]/g,""), em = $("#tEmail").value.trim(), err = $("#trackErr"), tl = $("#timeline");
   if (!o) { err.textContent = "Enter your order number. You'll find it in your confirmation email."; tl.hidden = true; return; }
   if (!emailOk(em)) { err.textContent = "Enter the email you used at checkout, like name@email.com."; tl.hidden = true; return; }
-  err.textContent = "";
-  const now = new Date(), h = 36e5;
-  const steps = [
-    ["Order confirmed", new Date(now - 70*h), "done"],
-    ["Packed with care in Florida", new Date(now - 52*h), "done"],
-    ["Shipped with USPS", new Date(now - 30*h), "done"],
-    ["Out for delivery", new Date(now - 2*h), "now"],
-    ["Delivered", null, ""]
-  ];
-  tl.innerHTML = `<li class="t-head"><strong>Order #${esc(o)}</strong><span>Estimated delivery: today by 8:00 PM</span></li>` +
-    steps.map(s => `<li class="step ${s[2]}"><span class="dot"></span><strong>${s[0]}</strong><span class="when">${s[1] ? fmt(s[1]) : "Pending"}</span></li>`).join("") +
-    `<li class="note">Sample tracking for this preview. On the live site this pulls real updates from her Shopify orders.</li>`;
-  tl.hidden = false;
+  err.textContent = ""; tl.hidden = true;
+  window.open(STORE + "/apps/parcelpanel?order=" + encodeURIComponent("#" + o) + "&email=" + encodeURIComponent(em), "_blank", "noopener");
 });
 
 /* ---------- contact + newsletter ---------- */
@@ -247,12 +243,22 @@ $("#contactForm").addEventListener("submit", e => {
   if (!$("#cName").value.trim()) { err.textContent = "Please add your name so Camila knows who to reply to."; return; }
   if (!emailOk($("#cEmail").value.trim())) { err.textContent = "Please enter a valid email, like name@email.com."; return; }
   if ($("#cMsg").value.trim().length < 5) { err.textContent = "Add a short message so Camila can help."; return; }
-  err.textContent = ""; e.target.reset(); $("#contactOk").hidden = false;
+  if (e.target.elements.company && e.target.elements.company.value) return;   /* spam guard */
+  err.textContent = "";
+  const f = e.target, topic = f.elements.topic.value, name = $("#cName").value.trim(), em = $("#cEmail").value.trim(), msg = $("#cMsg").value.trim(), ph = f.elements.phone.value.trim();
+  const list = store.get("nq-demo-inbox") || [];
+  list.push({id: Date.now(), kind: /wholesale/i.test(topic) ? "quote" : "message", name, email: em, phone: ph, service: topic, when: new Date().toISOString(), description: msg, notes: msg, lang: "en"});
+  store.set("nq-demo-inbox", list.slice(-30));
+  const body = `Name: ${name}\nEmail: ${em}\nPhone: ${ph || "-"}\nTopic: ${topic}\n\n${msg}`;
+  $("#okMail").href = "mailto:thenailsqueen@hotmail.com?subject=" + encodeURIComponent("Website message: " + topic) + "&body=" + encodeURIComponent(body);
+  $("#okWa").href = wa(CAMILA, "Hi Camila! I'm " + name + ". " + msg);
+  f.reset(); $("#contactOk").hidden = false;
 });
 $("#newsForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (!emailOk($("#nEmail").value.trim())) { $("#newsErr").textContent = "Please enter a valid email."; return; }
-  $("#newsErr").textContent = ""; e.target.reset(); $("#newsOk").hidden = false;
+  const em = $("#nEmail").value.trim();
+  if (!emailOk(em)) { e.preventDefault(); $("#newsErr").textContent = "Please enter a valid email."; return; }
+  const subs = store.get("nq-demo-subs") || []; subs.push({email: em, when: new Date().toISOString()}); store.set("nq-demo-subs", subs.slice(-50));
+  $("#newsErr").textContent = ""; setTimeout(() => { e.target.reset(); $("#newsOk").hidden = false; }, 60);
 });
 $$("[data-wa]").forEach(a => a.href = wa(CAMILA, a.dataset.wa));
 $$("[data-sms]").forEach(a => a.href = sms(CAMILA, a.dataset.sms));
@@ -334,4 +340,5 @@ let seen = null; try { seen = sessionStorage.getItem("nq-welcome"); sessionStora
 if (!seen) openWelcome();
 
 applyPal(); applyLook();
+window.addEventListener("storage", e => { if (e.key === "nq-site-content") applyLook(); });
 }
