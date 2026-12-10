@@ -492,8 +492,8 @@ window.JA_FIELDS = [
 "Punto 2"
 ],
 "ml": false,
-"en": "15 flake color blends",
-"es": "15 combinaciones de colores de hojuelas"
+"en": "24 flake color blends",
+"es": "24 combinaciones de colores de hojuelas"
 },
 {
 "k": "ep_b3",

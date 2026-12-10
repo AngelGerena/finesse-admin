@@ -694,13 +694,13 @@ h1,h2,h3,h4,p,li,dt,dd,summary,label,small,b,strong,em,span,a,button{overflow-wr
 .flake-pick{padding:22px 22px 24px;background:#F1F1F2;display:flex;flex-direction:column;gap:12px;min-width:0}
 .fp-head b{display:block;font-family:var(--font-d);font-weight:var(--dw);font-size:18px;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);line-height:1.15}
 .fp-head small{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:3px}
-.fp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
 .fp-tile{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink);min-width:0}
 .fp-tile svg,.fp-tile img{display:block;width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 14px -8px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s}
-.fp-tile span{font-size:13px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.fp-tile span{font-size:12px;font-weight:700;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:manual}@media (max-width:360px){.fp-tile span{font-size:11px}}
 .fp-tile:hover svg,.fp-tile:hover img,.fp-tile:focus-visible svg{transform:translateY(-2px);box-shadow:0 0 0 2px #D9232A,0 10px 20px -10px rgba(0,0,0,.5)}
 .fp-tile:focus-visible{outline:none}
-@media (min-width:1000px){.fp-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 @media (max-width:760px){.flake-pick{order:2;padding:18px 16px 20px}}
 html.fp-open{overflow:hidden}
 .fp-view{position:fixed;inset:0;z-index:200;background:rgba(10,10,12,.86);display:flex;align-items:center;justify-content:center;padding:16px}
