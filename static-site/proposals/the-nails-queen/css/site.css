@@ -623,3 +623,6 @@ body[data-look="3"] .gallery-sec{display:none}
 .w-sign{margin-top:1em;color:var(--muted)}
 .w-sign a{color:var(--deep)}
 .welcome-body .btn{margin-top:8px;width:100%}
+
+/* link to the shared back office */
+.pk-office{margin-left:8px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

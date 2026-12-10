@@ -1,2 +1,5 @@
 # Netlify handles domain redirects via its own settings
 # No custom redirects needed
+
+# The Nails Queen premium looks moved under her original proposal link
+/proposals/the-nails-queen-luxe/*  /proposals/the-nails-queen/premium/:splat  301

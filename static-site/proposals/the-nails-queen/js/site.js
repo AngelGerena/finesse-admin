@@ -95,7 +95,9 @@ if (saved) { look = Math.min(LOOKS.length-1, Math.max(0, saved.look|0)); pal = M
 const hashLook = /^#look-(\d+)$/.exec(location.hash); if (hashLook) look = Math.min(LOOKS.length-1, Math.max(0, hashLook[1]-1));
 
 const sel = $("#lookSelect");
-sel.innerHTML = LOOKS.map((l,i) => `<option value="${i}">Look ${i+1}: ${l.n}</option>`).join("");
+const PREMIUM = ["Maison","Porcelain","Rose Foil","Velvet Rouge","Couture Script","Atelier Line","Pearl","Lilac Luxe","Ballet Almond","Signature Gold"];
+sel.innerHTML = `<optgroup label="Original looks">` + LOOKS.map((l,i) => `<option value="${i}">Look ${i+1}: ${l.n}</option>`).join("") + `</optgroup><optgroup label="Premium looks, with back office">` + PREMIUM.map((n,i) => `<option value="p${i}">Look ${i+11}: ${n}</option>`).join("") + `</optgroup>`;
+const goPremium = i => { location.href = "premium/?nowelcome#look-" + (i+1); };
 $("#palGroup").innerHTML = PALS.map((p,i) => `<button role="radio" aria-checked="false" data-pal="${i}" title="${p.n}" aria-label="${p.n}" style="background:linear-gradient(135deg,${p.primary} 50%,${p.accent} 50%)"></button>`).join("") + `<span class="pal-name" id="palName"></span>`;
 
 function applyLook(){
@@ -123,14 +125,14 @@ function applyPal(){
   updateWant(); save();
 }
 function updateWant(){
-  const msg = `Hi Angel! This is Camila from The Nails Queen. I want Look ${look+1} (${LOOKS[look].n}) with the ${PALS[pal].n} colors.`;
+  const msg = `Hi Angel! This is Camila from The Nails Queen. I want Look ${look+1} (${LOOKS[look].n}, original set) with the ${PALS[pal].n} colors.`;
   $("#wantWa").href = wa(ANGEL, msg); $("#wantSms").href = sms(ANGEL, msg);
 }
 function save(){ store.set("nq-pick", {look, pal}); }
 
-sel.addEventListener("change", () => { look = +sel.value; applyLook(); });
-$("#lookPrev").addEventListener("click", () => { look = (look + LOOKS.length - 1) % LOOKS.length; applyLook(); });
-$("#lookNext").addEventListener("click", () => { look = (look + 1) % LOOKS.length; applyLook(); });
+sel.addEventListener("change", () => { if (sel.value[0] === "p") { goPremium(+sel.value.slice(1)); return; } look = +sel.value; applyLook(); });
+$("#lookPrev").addEventListener("click", () => { if (look === 0) { goPremium(PREMIUM.length-1); return; } look--; applyLook(); });
+$("#lookNext").addEventListener("click", () => { if (look === LOOKS.length-1) { goPremium(0); return; } look++; applyLook(); });
 $("#palGroup").addEventListener("click", e => { const b = e.target.closest("[data-pal]"); if (!b) return; pal = +b.dataset.pal; applyPal(); });
 $("#palGroup").addEventListener("keydown", e => {
   if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
