@@ -388,9 +388,16 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") { op
 /* ---------- welcome note from Angel (once per visit) ---------- */
 var wm = $("#welcome");
 $("#welcomeGo").addEventListener("click", function () { wm.close(); });
-$("#welcomeOpen").addEventListener("click", function () { openDlg(wm); });
+function openWelcome() {
+  openDlg(wm);
+  /* start at the greeting, not at the button */
+  var t = $("#wTitle"); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true });
+  var top = function () { wm.scrollTop = 0; var b = wm.querySelector(".modal-in"); if (b) b.scrollTop = 0; };
+  top(); requestAnimationFrame(top);
+}
+$("#welcomeOpen").addEventListener("click", openWelcome);
 var seen = null; try { seen = sessionStorage.getItem("nq-luxe-welcome"); sessionStorage.setItem("nq-luxe-welcome", "1"); } catch (e) {}
-if (!seen && !/[?&]nowelcome/.test(location.search)) openDlg(wm);
+if (!seen && !/[?&]nowelcome/.test(location.search)) openWelcome();
 
 function renderAll() {
   applyText(); renderProducts(); renderCourse(); renderVideos(); renderPosts(); renderCart(); renderQuick(); setChatLinks(); setContactLinks();

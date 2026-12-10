@@ -332,7 +332,13 @@ $$("[data-lang-pick]").forEach(b => b.addEventListener("click", () => {
 
 /* ---------- welcome note from Angel (shows once per visit) ---------- */
 const wm = $("#welcome");
-const openWelcome = () => { try { wm.showModal(); } catch(e) { wm.setAttribute("open",""); } };
+const openWelcome = () => {
+  try { wm.showModal(); } catch(e) { wm.setAttribute("open",""); }
+  /* start at the greeting, not at the button */
+  const t = $("#wTitle"); t.setAttribute("tabindex","-1"); t.focus({preventScroll:true});
+  wm.scrollTop = 0; wm.querySelectorAll("*").forEach(el => { if (el.scrollTop) el.scrollTop = 0; });
+  requestAnimationFrame(() => { wm.scrollTop = 0; const b = wm.querySelector(".welcome-body"); if (b) b.scrollTop = 0; });
+};
 $("#welcomeGo").addEventListener("click", () => wm.close());
 $("#welcomeOpen").addEventListener("click", openWelcome);
 wm.addEventListener("click", e => { if (e.target === wm) wm.close(); });
